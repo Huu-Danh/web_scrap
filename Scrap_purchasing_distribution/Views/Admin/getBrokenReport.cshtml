@@ -1,0 +1,97 @@
+﻿
+@{
+    ViewBag.Title = "getBrokenReport";
+    Layout = "~/Views/Shared/AdminLayout.cshtml";
+}
+@model Scrap_purchasing_distribution.Models.ApiResponseReport
+<div class="col-lg-12">
+    <div class="ibox float-e-margins">
+        <div class="ibox-title">
+            <a href="@Url.Action("Create_Collection_Vehicle", "admin")" class="btn btn-outline btn-default"><i class="fa fa-reply"></i> Trởi lại</a>
+            <br />
+            <br />
+            <h5>Thông tin chi tiết đặt hàng</h5>
+            <div class="ibox-tools">
+                <a class="collapse-link">
+                    <i class="fa fa-chevron-up"></i>
+                </a>
+                <a class="dropdown-toggle" data-toggle="dropdown" href="#">
+                    <i class="fa fa-wrench"></i>
+                </a>
+                <ul class="dropdown-menu dropdown-user">
+                    <li>
+                        <a href="#">Config option 1</a>
+                    </li>
+                    <li>
+                        <a href="#">Config option 2</a>
+                    </li>
+                </ul>
+                <a class="close-link">
+                    <i class="fa fa-times"></i>
+                </a>
+            </div>
+        </div>
+        <div class="ibox-content">
+            @if (Model == null)
+            {
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Email</th>
+                            <th>Tên tài xế</th>
+                            <th>Thời gian báo cáo</th>
+                            <th>Trạng thái</th>
+                            <th>Lý do</th>
+
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                        </tr>
+                    </tbody>
+                </table>
+
+            }
+            else
+            {
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Email</th>
+                            <th>Tên tài xế</th>
+                            <th>Thời gian báo cáo</th>
+                            <th>Trạng thái</th>
+                            <th>Lý do</th>
+
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>@Model.BrokenReports[0].DriverEmail</td>
+                            <td>@Model.BrokenReports[0].DriverName</td>
+                            <td>@Model.BrokenReports[0].ReportTime</td>
+                            <td>@Model.BrokenReports[0].StatusOfVehicle</td>
+                            <td>@Model.BrokenReports[0].Reason</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div class="ibox-content">
+                   
+                       
+                        <div class="hr-line-dashed"></div>
+                        <div class="form-group">
+                                <a class="btn btn-success btn-rounded" href="@Url.Action("ConfirmBrokenReport", "Admin", new {pVehiclePlate = ViewBag.VehiclePlate})">Duyệt hỏng xe</a>
+                        </div>
+                </div>
+            }
+
+        </div>
+    </div>
+</div>
+
+

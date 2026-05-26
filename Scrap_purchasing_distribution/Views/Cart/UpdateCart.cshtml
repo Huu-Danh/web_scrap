@@ -1,0 +1,65 @@
+﻿@using Scrap_purchasing_distribution.Models
+@model ItemCart
+@{
+    ViewBag.Title = "UpdateCart";
+    Layout = "~/Views/Shared/Layout1.cshtml";
+}
+@{
+    List<ItemCart> lstCart = ViewBag.Cart as List<ItemCart>;
+
+}
+
+<table class="table">
+
+    <tr style="background-color:black; color:white">
+        <td>Sản phẩm</td>
+        <td>Hình ảnh</td>
+        <td>Số lượng (kg)</td>
+        <td>Đơn giá</td>
+        <td>Thành tiền</td>
+        <td>Thao tác</td>
+    </tr>
+    @foreach (var item in lstCart)
+    {
+        if (Model.Name == item.Name)
+        {
+            <div class="row">
+                @using (Html.BeginForm("UpdateCart", "Cart"))
+                {
+                <tr>
+                    @Html.Hidden("Name", item.Name)
+                    <td>@item.Name</td>
+                    <td><img src="@Url.Content("~/Content/images/Scrap/" + @item.Imgae)" width="50px" height="50px" /></td>
+                    <td>
+                        @Html.TextBox("Quantity", item.Quantity, new { @type = "number", step = "0.01", @class = "form-control" })
+                    </td>
+
+                    <td>@item.Price.ToString("#,0") VNĐ</td>
+                    <td>@item.Total.ToString("#,0") VNĐ</td>
+                    <td>
+
+                        <input class="btn btn-success" value="Cập nhật" type="submit" />
+                    </td>
+                </tr>
+            }
+                </div>
+            }
+            else
+            {
+                <div class="row">
+
+                <tr>
+                    <td>@item.Name</td>
+                    <td><img src="@Url.Content("~/Content/images/Scrap/" + @item.Imgae)" width="50px" height="50px" /></td>
+                    <td>@item.Quantity</td>
+                    <td>@item.Price.ToString("#,0") VNĐ</td>
+                    <td>@item.Total.ToString("#,0") VNĐ</td>
+                    <td>
+                        <a href="@Url.Action("DeleteCart", "Cart", new {@name = item.Name})" class="btn btn-danger">Xóa</a>
+                        <a href="@Url.Action("UpdateCart", "Cart", new {@name = item.Name})" class="btn btn-link">Sửa</a>
+                    </td>
+                </tr>
+                </div>
+            }
+        }
+</table>

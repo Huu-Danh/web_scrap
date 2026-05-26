@@ -1,0 +1,104 @@
+﻿
+@{
+    ViewBag.Title = "ViewOrder";
+    Layout = "~/Views/Shared/Layout1.cshtml";
+}
+@model List<Scrap_purchasing_distribution.Models.ItemCart>
+<section class="w3l-inner-banner-main">
+    <div class="about-inner ">
+        <div class="container">
+            <ul class="breadcrumbs-custom-path">
+                <li class="right-side "><a href="@Url.Action("Index", "Home")" class="">Home <span class="fa fa-angle-right" aria-hidden="true"></span></a> <p></li>
+                <li class="active ">Thông tin đơn hàng</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<div class="container">
+    <div class="main-titles-head text-center mt-5">
+        <h3 class="header-name ">
+            THÔNG TIN ĐƠN HÀNG
+        </h3>
+    </div>
+</div>
+
+<div class="container text-left">
+    <div class="row">
+        <div class="col">
+            <strong>Email:</strong> @ViewBag.Email
+        </div>
+        <div class="col">
+            <strong>Số điện thoại:</strong> @ViewBag.PhoneNumber
+        </div>
+        <div class="col">
+            <strong>Ngày giao:</strong> @ViewBag.DeliveryDate
+        </div>
+    </div>
+    <br />
+    <div class="row">
+        <div class="col">
+            <strong>Địa chỉ:</strong> @ViewBag.Address
+        </div>
+    </div>
+    <br />
+</div>
+@if (Model.Count == 0 || Model == null)
+{
+    <table class="table">
+        <tr>
+            <th>Sản phẩm</th>
+            <th>Hình ảnh</th>
+            <th>Số lượng (kg)</th>
+            <th>Đơn giá</th>
+            <th>Thành tiền</th>
+        </tr>
+        <div class="row">
+        <tr>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+        </tr>
+        </div>
+    </table>
+}
+else
+{
+        <table class="table">
+            <tr>
+                <td>Sản phẩm</td>
+                <td>Hình ảnh</td>
+                <td>Số lượng (kg)</td>
+                <td>Đơn giá</td>
+                <td>Thành tiền</td>
+            </tr>
+            @foreach (var item in Model)
+            {
+                <div class="row">
+                <tr>
+                    <td>@item.Name</td>
+                    <td><img src="@Url.Content("~/Content/images/Scrap/"+@item.Imgae)" width="50px" height="50px" /></td>
+                    <td>@item.Quantity</td>
+                    <td>@item.Price.ToString("#,0") VNĐ</td>
+                    <td>@item.Total.ToString("#,0") VNĐ</td>
+                </tr>
+        </div>
+    }
+            </table>
+
+        }
+<div class="form-group mx-5">
+    @using (Html.BeginForm("ConfirmOrder", "Cart", FormMethod.Post, new { @class = "w3layouts-contact-fm" }))
+    {
+        @Html.Hidden("Email", (string) ViewBag.Email)
+        <label><strong>Mã Token (6 chữ số): </strong></label>
+        @Html.TextBox("txtToken", null, new { @class = "mx-2 p-2 mb-5", placeholder = "Nhập mã token", required = "required", maxlength = "6", pattern = "\\d{6}" })
+        <input type="submit" name="btnOrder" value="Xác nhận" class="btn btn-primary" />
+    }
+</div>
+
+
+
+

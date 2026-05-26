@@ -1,0 +1,166 @@
+﻿
+@{
+    ViewBag.Title = "InventoryImportOrExportStatistics";
+    Layout = "~/Views/Shared/AdminLayout.cshtml";
+}
+@model Scrap_purchasing_distribution.Models.InventoryResponse
+<div class="row wrapper border-bottom white-bg page-heading">
+    <div class="col-sm-4">
+        <h2>Thống kê</h2>
+        <ol class="breadcrumb">
+            <li>
+                <a href="index.html">Home</a>
+            </li>
+            <li>
+                <a href="index.html">Thống kê</a>
+            </li>
+            <li class="active">
+                <strong>Thống kê hàng hóa</strong>
+            </li>
+        </ol>
+    </div>
+    <div class="col-sm-8">
+        <div class="title-action">
+            <a href="" class="btn btn-primary">Refresh</a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-lg-12">
+        <div class="ibox float-e-margins">
+            <div class="ibox-title">
+                <h5>Danh sách xuất nhập</h5>
+                <div class="ibox-tools">
+                    <a class="collapse-link">
+                        <i class="fa fa-chevron-up"></i>
+                    </a>
+                    <a class="dropdown-toggle" data-toggle="dropdown" href="#">
+                        <i class="fa fa-wrench"></i>
+                    </a>
+                    <ul class="dropdown-menu dropdown-user">
+                        <li>
+                            <a href="#">Config option 1</a>
+                        </li>
+                        <li>
+                            <a href="#">Config option 2</a>
+                        </li>
+                    </ul>
+                    <a class="close-link">
+                        <i class="fa fa-times"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="ibox-content">
+                <div class="table-responsive">
+                    <table class="table table-striped table-bordered table-hover dataTables-example">
+                        <thead>
+                            <tr>
+
+                                <th>Ngày</th>
+                                <th>Phế liệu</th>
+                                <th>Đã nhập (Kg)</th>
+                                <th>Đã xuất (Kg)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @for (int i = 0; i < Model.Data.Transactions.Count(); i++)
+                            {
+                                <tr>
+                                    <td>@Model.Data.Transactions[i].Date</td>
+                                    <td>@Model.Data.Transactions[i].ScrapName</td>
+                                    <td>@Model.Data.Transactions[i].Imports Kg</td>
+                                    <td>@Model.Data.Transactions[i].Exports Kg</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+</div>
+
+
+<div class="row">
+    <div class="col-lg-12">
+        <div class="ibox float-e-margins">
+            <div class="ibox-title">
+                <h5>Danh sách trong kho</h5>
+                <div class="ibox-tools">
+                    <a class="collapse-link">
+                        <i class="fa fa-chevron-up"></i>
+                    </a>
+                    <a class="dropdown-toggle" data-toggle="dropdown" href="#">
+                        <i class="fa fa-wrench"></i>
+                    </a>
+                    <ul class="dropdown-menu dropdown-user">
+                        <li>
+                            <a href="#">Config option 1</a>
+                        </li>
+                        <li>
+                            <a href="#">Config option 2</a>
+                        </li>
+                    </ul>
+                    <a class="close-link">
+                        <i class="fa fa-times"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="ibox-content">
+                @using (Html.BeginForm("InventoryImportOrExportStatistics", "Accountant", FormMethod.Post, new { @class = "form-horizontal"}))
+                {
+                    <div class="row">
+                        <div class="col-sm-5 m-b-xs">
+                            <input name="txtDate" type="date" required class="form-control">
+                        </div>
+                        <div class="col-sm-4 m-b-xs">
+                            <div data-toggle="buttons" class="btn-group">
+                                <label class="btn btn-sm btn-white"> <input required type="radio" id="date" name="options" value="date"> Day </label>
+                                <label class="btn btn-sm btn-white active"> <input required type="radio" id="month" name="options" value="month"> Month </label>
+                                <label class="btn btn-sm btn-white"> <input required type="radio" id="year" name="options" value="year"> Year </label>
+                            </div>
+                        </div>
+                        <div class="col-sm-3">
+                            <div class="input-group">
+                                <input type="submit" value="Lọc" class="btn btn-primary" />
+                            </div>
+                        </div>
+                    </div>
+                }
+
+                <br />
+                <div class="table-responsive">
+                    <table class="table table-striped table-bordered table-hover dataTables-example">
+                        <thead>
+                            <tr>
+
+                                <th>Loại</th>
+                                <th>Phế liệu</th>
+                                <th>Số lượng (Kg)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @for (int i = 0; i < Model.Data.ByWarehouse.Count(); i++)
+                            {
+                                for (int j = 0; j < Model.Data.ByWarehouse[i].StoredScraps.Count(); j++)
+                                {
+                                    <tr>
+                                        <td>@Model.Data.ByWarehouse[i].WarehouseName</td>
+                                        <td>@Model.Data.ByWarehouse[i].StoredScraps[j].ScrapName</td>
+                                        <td>@Model.Data.ByWarehouse[i].StoredScraps[j].TotalQuantity Kg</td>
+                                    </tr>
+
+                                }
+                            }
+                        </tbody>
+                    </table>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+</div>

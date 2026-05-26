@@ -1,0 +1,230 @@
+﻿
+@{
+    ViewBag.Title = "ViewCart";
+    Layout = "~/Views/Shared/Layout1.cshtml";
+}
+@model List<Scrap_purchasing_distribution.Models.ItemCart>
+
+<section class="w3l-inner-banner-main">
+    <div class="about-inner ">
+        <div class="container">
+            <ul class="breadcrumbs-custom-path">
+                <li class="right-side "><a href="@Url.Action("Index", "Home")" class="">Home <span class="fa fa-angle-right" aria-hidden="true"></span></a> <p></li>
+                <li class="active ">Giỏ hàng</li>
+            </ul>
+        </div>
+
+    </div>
+    </div>
+</section>
+
+<div class="container">
+    <div class="main-titles-head text-center mt-5">
+        <h3 class="header-name ">
+            GIỎ HÀNG
+        </h3>
+    </div>
+</div>
+@{
+    var mess = TempData["Mess"];
+    if (mess != null)
+    {
+        <h5 style="background-color: lightgreen; color: black; text-align: center; padding: 5px 10px; border-radius: 10px; display: block; width: fit-content; margin: 0 auto;">
+            @mess
+        </h5>
+
+
+    }
+}
+@if (Model.Count == 0 || Model == null)
+{
+    <table class="table">
+        <tr style="background-color:black; color:white">
+            <td>Sản phẩm</td>
+            <td>Hình ảnh</td>
+            <td>Số lượng (kg)</td>
+            <td>Đơn giá</td>
+            <td>Thành tiền</td>
+            <td>Thao tác</td>
+        </tr>
+        <div class="row">
+        <tr>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+        </tr>
+        </div>
+    </table>
+}
+else
+{
+    <table class="table">
+
+        <tr style="background-color:black; color:white">
+            <td>Sản phẩm</td>
+            <td>Hình ảnh</td>
+            <td>Số lượng (kg)</td>
+            <td>Đơn giá</td>
+            <td>Thành tiền</td>
+            <td>Thao tác</td>
+        </tr>
+        @foreach (var item in Model)
+        {
+            <div class="row">
+            <tr>
+                <td>@item.Name</td>
+                <td><img src="@Url.Content("~/Content/images/Scrap/"+@item.Imgae)" width="50px" height="50px" /></td>
+                <td>@item.Quantity</td>
+                <td>@item.Price.ToString("#,0") VNĐ</td>
+                <td>@item.Total.ToString("#,0") VNĐ</td>
+                <td>
+                    <a href="@Url.Action("DeleteCart", "Cart", new {@name = item.Name})" class="btn btn-danger">Xóa</a>
+                    <a href="@Url.Action("UpdateCart", "Cart", new {@name = item.Name})" class="btn btn-success">Sửa</a>
+                </td>
+            </tr>
+            </div>
+
+        }
+    </table>
+    <section class="w3l-contact-info-main">
+        <div class="contact-sec">
+            <div class="container">
+                <div class="main-titles-head text-center mt-5">
+                    <h3 class="header-name ">
+                        Đặt hàng
+                    </h3>
+                    <p class="tiltle-para ">Nhập thông tin đặt hàng</p>
+                </div>
+                <div class="row">
+                    <div class=" col-lg-7 col-md-6 back-color">
+                        @using (Html.BeginForm("Order", "Cart", FormMethod.Post, new { @class = "w3layouts-contact-fm" }))
+                        {
+                            <div class="form-group input-gap ">
+                                <label>Email</label>
+                                @Html.TextBox("txtEmail", null, new { @class = "form-control", placeholder = "danh@gmail.com", required = "required", type = "email" })
+                            </div>
+                            <div class="form-group input-gap ">
+                                <label>Số điện thoại</label>
+                                @Html.TextBox("txtPhone", null, new
+                                {
+                                    @class = "form-control",
+                                    placeholder = "Number phone",
+                                    required = "required",
+                                    type = "text",
+                                    pattern = @"^(0|\+84)[3|5|7|8|9][0-9]{8}$",
+                                    title = "Số điện thoại phải đúng định dạng Việt Nam, bắt đầu bằng 0 hoặc +84 và có 10 chữ số."
+                                })
+                            </div>
+
+                            <div class="form-group input-gap ">
+                                <label>Quận/Huyện</label>
+                                <select id="districts" name="districts" onchange="getWards(event)">
+                                    <option value="">-- Chọn quận --</option>
+                                </select>
+
+                            </div>
+                            <div class="form-group input-gap ">
+                                <label>Quận/Xã</label>
+                                <select id="wards" name="wards">
+                                </select>
+                            </div>
+                            <div class="form-group input-gap ">
+                                <label>Số, đường</label>
+                                @Html.TextBox("txtWay", null, new { @class = "form-control", placeholder = "Số, đường", required = "required", type = "text" })
+                            </div>
+                            <div class="form-group ">
+                                <label>Ngày giao</label>
+                                <input class="form-control" type="date" name="deliveryDate" id="w3lSender" required="">
+                            </div>
+                            <div class="form-group-2">
+                                <input type="submit" name="btnOrder" value="Đặt hàng" class="btn btn-outline-primary mt-3" />
+                            </div>
+                            <a href="@Url.Action("Products", "Home")" class="btn btn-warning"><= Chọn sản phẩm tiếp</a>
+                        }
+                    </div>
+                    <div class="col-lg-5 col-md-6 cont-details ">
+                        <h5 class="contact-para">
+                            Về Công ty
+                        </h5>
+                        <p class="para contact-border">
+                            Công ty chuyên thu gom và phân phối phế liệu toàn thành phố
+                        </p>
+                        <address class="mt-3">
+                            <p class="para "><span class="fa fa-map"></span>140 Lê Trọng Tấn, Tây Thạnh, Tân Phú</p>
+                            <p class="para  left-gap">TP. Hồ Chí Minh</p>
+                        </address>
+                        <p class="para "><span class="fa fa-envelope"></span><a href="mailto:mail@company.com" class="">scrap@company.com</a></p>
+                        <p class="para ">
+                            <span class="fa fa-phone"></span> <a href="tel:+(21)-255-999-8888">
+                                +(12)-00 222
+                                00008
+                            </a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+}
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+@*<script>
+        fetch('https://vapi.vnappmob.com/api/province/district/79').then(response => response.json()).then(data => {
+            let districts = data.results
+            districts.map(value => document.getElementById("districts").innerHTML += `<option value='${value.district_name}' data-id='${value.district_id}'>${value.district_name}</option>`)
+        }).catch(error => {
+            console.error("Lỗi khi gọi api", error)
+        })
+        function fetchWards(districtsID) {
+            fetch(`https://vapi.vnappmob.com/api/province/ward/${districtsID}`).then(response => response.json()).then(data => {
+                let wards = data.results
+                wards.map(value => document.getElementById("wards").innerHTML += `<option value='${value.ward_name}'>${value.ward_name}</option>`)
+            }).catch(error => {
+                console.error("Lỗi khi gọi api", error)
+            })
+        }
+
+        function getDistricts(event) {
+            var districtId = event.target.selectedOptions[0].getAttribute('data-id');
+            fetchWards(districtId)
+        }
+    </script>*@
+<script>
+    const host = "https://provinces.open-api.vn/api";
+    const HCM_CODE = 79;
+
+    fetch(`${host}/p/${HCM_CODE}?depth=2`)
+        .then(res => res.json())
+        .then(data => {
+            const districtSelect = document.getElementById("districts");
+            data.districts.forEach(district => {
+                districtSelect.innerHTML += `
+                <option value="${district.name}" data-code="${district.code}">
+                    ${district.name}
+                </option>`;
+            });
+        })
+        .catch(err => console.error("Lỗi khi lấy quận/huyện:", err));
+    function getWards(event) {
+        const districtCode = event.target.selectedOptions[0].getAttribute('data-code');
+        const wardSelect = document.getElementById("wards");
+
+        wardSelect.innerHTML = `<option value="">-- Chọn phường/xã --</option>`;
+
+        if (!districtCode) return;
+
+        fetch(`${host}/d/${districtCode}?depth=2`)
+            .then(res => res.json())
+            .then(data => {
+                data.wards.forEach(ward => {
+                    wardSelect.innerHTML += `
+                    <option value="${ward.name}">${ward.name}</option>`;
+                });
+            })
+            .catch(err => console.error("Lỗi khi lấy phường/xã:", err));
+    }
+</script>

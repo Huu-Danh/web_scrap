@@ -1,0 +1,49 @@
+﻿@{
+    Layout = null;
+
+    var message = ViewBag.Error
+        ?? ViewBag.ErrorMessage
+        ?? ViewBag.ErrorCre
+        ?? ViewBag.ErrorDel
+        ?? ViewBag.ErrorUpdate
+        ?? TempData["Mess"];
+
+    var errorMessage = Convert.ToString(message);
+    if (string.IsNullOrWhiteSpace(errorMessage))
+    {
+        errorMessage = Session["TaiKhoan"] == null
+            ? "Vui lòng đăng nhập để tiếp tục."
+            : "Không thể tải dữ liệu cho trang này.";
+    }
+}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Thông báo</title>
+
+    <link href="~/Content/Admin/css/bootstrap.min.css" rel="stylesheet">
+    <link href="~/Content/Admin/font-awesome/css/font-awesome.css" rel="stylesheet">
+    <link href="~/Content/Admin/css/animate.css" rel="stylesheet">
+    <link href="~/Content/Admin/css/style.css" rel="stylesheet">
+</head>
+<body class="gray-bg">
+    <div class="middle-box text-center animated fadeInDown">
+        <h1><i class="fa fa-lock"></i></h1>
+        <h3 class="font-bold">Không thể mở trang</h3>
+
+        <div class="error-desc">
+            <p>@errorMessage</p>
+            <div class="m-t">
+                <a href="@Url.Action("Signin", "Admin")" class="btn btn-primary">Đăng nhập</a>
+                <a href="@Url.Action("Index", "Home")" class="btn btn-white">Về trang chủ</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="~/Content/Admin/js/jquery-3.1.1.min.js"></script>
+    <script src="~/Content/Admin/js/bootstrap.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+﻿@{
+    ViewBag.Title = "Products";
+    Layout = "~/Views/Shared/Layout1.cshtml";
+}
+@model List<Scrap_purchasing_distribution.Models.Product>
+<section class="w3l-inner-banner-main">
+    <div class="about-inner ">
+        <div class="container">
+            <ul class="breadcrumbs-custom-path">
+                <li class="right-side "><a href="@Url.Action("Index", "Home")" class="">Home <span class="fa fa-angle-right" aria-hidden="true"></span></a> <p></li>
+                <li class="active ">Phế liệu</li>
+            </ul>
+        </div>
+
+    </div>
+    </div>
+</section>
+<section class="w3l-services-6">
+    <div class="services-layout ">
+        <div class="container">
+            <div class="main-titles-head text-center">
+                @{
+                    var mess = TempData["Mess"];
+                    if (mess != null)
+                    {
+                        <h5 style="background-color: lightgreen; color: black; display: inline-block; padding: 5px 10px; border-radius: 10px;">@mess</h5>
+                    }
+                }
+
+                <h3 class="header-name "> Phế liệu</h3>
+            </div>
+            <div class="row">
+                @foreach (var item in Model)
+                {
+                    <div class="col-lg-4 col-md-6 col-sm-6 blog-gap-top">
+                        <div class=" blog-blog">
+                            <a href="@Url.Action("Details","Home", new {pName = item.Name})">
+                                <img src="~/Content/images/Scrap/@item.imageForWeb" alt="" class="img-responsive">
+                            </a>
+                            <div class="image-up">
+                                <ul>
+                                    <li class="">
+                                        <p class="blog-para  price">@item.SellPrice.ToString("#,0") VNĐ</p>
+                                    </li>
+                                    <li class="">
+                                        <p class="blog-para "><a href="@Url.Action("Details","Home", new {pName = item.Name})" class="address">@item.Type</a></p>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="blog-post ">
+                            <h3>
+                                <a href="@Url.Action("Details","Home", new {pName = item.Name})" class="blog-link ">@item.Name</a>
+                            </h3>
+                            <p class="para">
+                                Số lượng: @item.Quantity (kg)
+                            </p><div class="blog-grids">
+                                <a href="@Url.Action("AddCart", "Cart", new {@name = item.Name, @strUrl = Request.Url.ToString()})" class="action-button btn mt-4">Thêm giỏ hàng</a>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+            <nav aria-label="..." class="pagination-nav">
+                <ul class="pagination mt-5">
+                    <li class="page-item disabled">
+                        <a class="page-link" href="#" tabindex="-1" aria-disabled="true">Previous</a>
+                    </li>
+                    <li class="page-item"><a class="page-link" href="#">1</a></li>
+                    <li class="page-item active" aria-current="page">
+                        <a class="page-link" href="#">2 <span class="sr-only">(current)</span></a>
+                    </li>
+                    <li class="page-item"><a class="page-link" href="#">3</a></li>
+                    <li class="page-item">
+                        <a class="page-link" href="#">Next</a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </div>
+</section>
+

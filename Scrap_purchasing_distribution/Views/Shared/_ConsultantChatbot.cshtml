@@ -1,0 +1,127 @@
+﻿<div class="consultant-chat" data-consultant-chat>
+    <button class="consultant-chat__launcher" type="button" aria-label="Mở chatbot tư vấn" data-chat-open>
+        <img src="@Url.Content("~/Content/images/chatbot.png")" alt="" />
+        <span>Tư vấn</span>
+    </button>
+
+    <section class="consultant-chat__panel" aria-label="Chatbot tư vấn phế liệu" data-chat-panel>
+        <div class="consultant-chat__header">
+            <div>
+                <span class="consultant-chat__status"></span>
+                <strong>Tư vấn phế liệu</strong>
+                <small>Hỗ trợ khách hàng</small>
+            </div>
+            <button type="button" aria-label="Đóng chatbot" data-chat-close>&times;</button>
+        </div>
+
+        <div class="consultant-chat__messages" data-chat-messages>
+            <div class="consultant-chat__message consultant-chat__message--bot">
+                Xin chào, tôi có thể tư vấn về báo giá, phân loại phế liệu và đặt lịch thu gom.
+            </div>
+        </div>
+
+        <div class="consultant-chat__quick-actions">
+            <button type="button" data-chat-question="Báo giá phế liệu">Báo giá</button>
+            <button type="button" data-chat-question="Đặt lịch thu gom">Đặt lịch</button>
+            <button type="button" data-chat-question="Phân loại phế liệu">Phân loại</button>
+            <button type="button" data-chat-question="Liên hệ nhân viên">Liên hệ</button>
+        </div>
+
+        <form class="consultant-chat__form" data-chat-form>
+            <input type="text" placeholder="Nhập câu hỏi..." autocomplete="off" data-chat-input />
+            <button type="submit" aria-label="Gửi tin nhắn">Gửi</button>
+        </form>
+    </section>
+</div>
+
+<script>
+    (function () {
+        var root = document.querySelector("[data-consultant-chat]");
+        if (!root || root.dataset.ready === "true") {
+            return;
+        }
+
+        root.dataset.ready = "true";
+
+        var panel = root.querySelector("[data-chat-panel]");
+        var messages = root.querySelector("[data-chat-messages]");
+        var input = root.querySelector("[data-chat-input]");
+        var form = root.querySelector("[data-chat-form]");
+
+        function openChat() {
+            root.classList.add("consultant-chat--open");
+            setTimeout(function () { input.focus(); }, 120);
+        }
+
+        function closeChat() {
+            root.classList.remove("consultant-chat--open");
+        }
+
+        function addMessage(text, type) {
+            var item = document.createElement("div");
+            item.className = "consultant-chat__message consultant-chat__message--" + type;
+            item.textContent = text;
+            messages.appendChild(item);
+            messages.scrollTop = messages.scrollHeight;
+        }
+
+        function normalizeText(value) {
+            return value.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d");
+        }
+
+        function getReply(question) {
+            var text = normalizeText(question);
+
+            if (text.indexOf("gia") >= 0 || text.indexOf("bao") >= 0) {
+                return "Giá thu mua phụ thuộc loại phế liệu, khối lượng và tình trạng hàng. Bạn có thể gửi tên vật liệu, số kg ước tính và địa chỉ để nhận báo giá nhanh.";
+            }
+
+            if (text.indexOf("lich") >= 0 || text.indexOf("thu gom") >= 0 || text.indexOf("dat") >= 0) {
+                return "Để đặt lịch thu gom, bạn cho biết địa chỉ, số điện thoại, loại phế liệu và khung giờ mong muốn. Nhân viên sẽ xác nhận lại lịch hẹn.";
+            }
+
+            if (text.indexOf("phan loai") >= 0 || text.indexOf("rac") >= 0 || text.indexOf("nhua") >= 0 || text.indexOf("giay") >= 0 || text.indexOf("kim loai") >= 0) {
+                return "Nên tách riêng giấy, nhựa, kim loại, gỗ và vật liệu bẩn. Phế liệu khô, sạch và đã phân loại sẽ dễ kiểm đếm hơn.";
+            }
+
+            if (text.indexOf("lien he") >= 0 || text.indexOf("sdt") >= 0 || text.indexOf("zalo") >= 0 || text.indexOf("nhan vien") >= 0) {
+                return "Bạn có thể liên hệ hotline/Zalo 0395988320 hoặc vào trang Liên hệ để gửi thông tin chi tiết.";
+            }
+
+            if (text.indexOf("thanh toan") >= 0 || text.indexOf("tien") >= 0) {
+                return "Sau khi kiểm đếm và xác nhận đơn giá, hệ thống sẽ tính tổng tiền. Bạn có thể thanh toán theo hình thức đã thỏa thuận với nhân viên.";
+            }
+
+            return "Tôi đã ghi nhận câu hỏi. Bạn vui lòng cung cấp thêm loại phế liệu, khối lượng ước tính và địa chỉ để tôi tư vấn sát hơn.";
+        }
+
+        function sendQuestion(question) {
+            var value = (question || input.value || "").trim();
+            if (!value) {
+                return;
+            }
+
+            addMessage(value, "user");
+            input.value = "";
+
+            setTimeout(function () {
+                addMessage(getReply(value), "bot");
+            }, 300);
+        }
+
+        root.querySelector("[data-chat-open]").addEventListener("click", openChat);
+        root.querySelector("[data-chat-close]").addEventListener("click", closeChat);
+
+        form.addEventListener("submit", function (event) {
+            event.preventDefault();
+            sendQuestion();
+        });
+
+        var quickButtons = root.querySelectorAll("[data-chat-question]");
+        for (var i = 0; i < quickButtons.length; i++) {
+            quickButtons[i].addEventListener("click", function () {
+                sendQuestion(this.getAttribute("data-chat-question"));
+            });
+        }
+    })();
+</script>

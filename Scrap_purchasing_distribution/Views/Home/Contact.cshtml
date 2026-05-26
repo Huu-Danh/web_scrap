@@ -1,0 +1,49 @@
+﻿@{
+    ViewBag.Title = "Contact";
+    Layout = "~/Views/Shared/Layout1.cshtml";
+}
+
+<section class="w3l-inner-banner-main">
+    <div class="about-inner">
+        <div class="container">
+            <ul class="breadcrumbs-custom-path">
+                <li class="right-side"><a href="@Url.Action("Index", "Home")">Home <span class="fa fa-angle-right" aria-hidden="true"></span></a></li>
+                <li class="active">Liên hệ</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<section class="w3l-contact-11">
+    <div class="form-41-mian sec-padding">
+        <div class="container">
+            <div class="main-titles-head text-center">
+                <h3 class="header-name">Liên hệ SCRAPBIKE</h3>
+                <p class="tiltle-para">Thông tin liên hệ và hỗ trợ đặt lịch thu gom phế liệu.</p>
+            </div>
+            <div class="row">
+                <div class="col-lg-4 col-md-6 col-sm-6">
+                    <div class="contact-info">
+                        <h4>Địa chỉ</h4>
+                        <p class="para">140 Lê Trọng Tấn, Tân Phú</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 col-sm-6">
+                    <div class="contact-info">
+                        <h4>Email</h4>
+                        <p class="para"><a href="mailto:danh@gmail.com">danh@gmail.com</a></p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 col-sm-6">
+                    <div class="contact-info">
+                        <h4>Điện thoại/Zalo</h4>
+                        <p class="para"><a href="tel:0395988320">0395988320</a></p>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center mt-4">
+                <a href="@Url.Action("Products", "Home")" class="action-button btn mt-4">Đặt thu gom</a>
+            </div>
+        </div>
+    </div>
+</section>

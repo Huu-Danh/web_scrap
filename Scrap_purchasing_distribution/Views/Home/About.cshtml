@@ -1,0 +1,73 @@
+﻿@{
+    ViewBag.Title = "About";
+    Layout = "~/Views/Shared/Layout1.cshtml";
+}
+
+<section class="w3l-inner-banner-main">
+    <div class="about-inner">
+        <div class="container">
+            <ul class="breadcrumbs-custom-path">
+                <li class="right-side"><a href="@Url.Action("Index", "Home")">Home <span class="fa fa-angle-right" aria-hidden="true"></span></a></li>
+                <li class="active">Về chúng tôi</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<section class="w3l-teams-15">
+    <div class="team-single-main">
+        <div class="container">
+            <div class="grid grid-column-2 row">
+                <div class="column1 image-back col-lg-6">
+                    <img src="~/Content/images/Mo-hinh-thu-gom-.png" alt="Mô hình thu gom phế liệu" class="img-responsive">
+                </div>
+                <div class="column2 image-text col-lg-6">
+                    <h3 class="team-head">SCRAPBIKE - thu gom và phân phối phế liệu</h3>
+                    <p class="para text">
+                        SCRAPBIKE hỗ trợ kết nối khách hàng, nhân viên thu gom, kho và bộ phận quản lý để xử lý phế liệu minh bạch hơn.
+                    </p>
+                    <p class="para text">
+                        Khách hàng có thể xem danh sách phế liệu, tạo giỏ hàng và đặt lịch thu gom. Bộ phận quản trị theo dõi đơn, lịch thu gom, nhân viên, phương tiện và kho.
+                    </p>
+                    <a href="@Url.Action("Products", "Home")" class="action-button btn mt-4">Xem phế liệu</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="w3l-clients">
+    <div class="main-w3">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 col-md-6 col-sm-6 hh14-text margin-bottom">
+                    <div class="client-color">
+                        <p class="para">Gia tăng giá trị phế liệu tái chế và giảm lượng rác thải ra môi trường.</p>
+                    </div>
+                    <div class="client-name hh14-info">
+                        <img src="~/Content/images/gia-tri.jpg" alt="Giá trị" class="img-responsive">
+                        <div><h3>Giá trị</h3></div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 col-sm-6 hh14-text margin-bottom">
+                    <div class="client-color">
+                        <p class="para">Kết nối hoạt động thu gom, phân loại, nhập kho và xuất kho trên cùng hệ thống.</p>
+                    </div>
+                    <div class="client-name hh14-info">
+                        <img src="~/Content/images/su-menh.jpg" alt="Sứ mệnh" class="img-responsive">
+                        <div><h3>Sứ mệnh</h3></div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 col-sm-6 hh14-text">
+                    <div class="client-color">
+                        <p class="para">Hướng tới mô hình thu gom phế liệu thuận tiện, rõ ràng và dễ mở rộng.</p>
+                    </div>
+                    <div class="client-name hh14-info">
+                        <img src="~/Content/images/tam-nhin.jpg" alt="Tầm nhìn" class="img-responsive">
+                        <div><h3>Tầm nhìn</h3></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

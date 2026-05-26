@@ -1,0 +1,52 @@
+# Visual Studio
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Build output
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+[Aa][Rr][Mm]/
+[Aa][Rr][Mm]64/
+
+# ASP.NET generated files
+App_Data/Temp/
+App_Data/*.mdf
+App_Data/*.ldf
+*.cache
+*.dtbcache.json
+*.generated.cs
+
+# NuGet
+packages/
+*.nupkg
+*.snupkg
+project.lock.json
+project.assets.json
+
+# Logs and diagnostics
+*.log
+*.tlog
+TestResults/
+*.testlog
+*.trx
+
+# OS and editor files
+Thumbs.db
+Desktop.ini
+.DS_Store
+.idea/
+.vscode/
+
+# Local secrets
+service_account_key.json
+**/service_account_key.json
+*.pfx
+*.publishsettings
+*.pubxml.user

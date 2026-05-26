@@ -1,0 +1,224 @@
+﻿
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>INSPINIA | Register</title>
+
+    <link href="~/Content/Admin/css/bootstrap.min.css" rel="stylesheet">
+
+    <link href="~/Content/Admin/font-awesome/css/font-awesome.css" rel="stylesheet">
+
+    <link href="~/Content/Admin/css/plugins/iCheck/custom.css" rel="stylesheet">
+
+    <link href="~/Content/Admin/css/plugins/chosen/bootstrap-chosen.css" rel="stylesheet">
+
+    <link href="~/Content/Admin/css/plugins/bootstrap-tagsinput/bootstrap-tagsinput.css" rel="stylesheet">
+
+    <link href="~/Content/Admin/css/plugins/colorpicker/bootstrap-colorpicker.min.css" rel="stylesheet">
+
+    <link href="~/Content/Admin/css/plugins/cropper/cropper.min.css" rel="stylesheet">
+
+    <link href="~/Content/Admin/css/plugins/switchery/switchery.css" rel="stylesheet">
+
+    <link href="~/Content/Admin/css/plugins/jasny/jasny-bootstrap.min.css" rel="stylesheet">
+
+    <link href="~/Content/Admin/css/plugins/nouslider/jquery.nouislider.css" rel="stylesheet">
+
+    <link href="~/Content/Admin/css/plugins/datapicker/datepicker3.css" rel="stylesheet">
+
+    <link href="~/Content/Admin/css/plugins/ionRangeSlider/ion.rangeSlider.css" rel="stylesheet">
+
+    <link href="~/Content/Admin/css/plugins/ionRangeSlider/ion.rangeSlider.skinFlat.css" rel="stylesheet">
+
+    <link href="~/Content/Admin/css/plugins/awesome-bootstrap-checkbox/awesome-bootstrap-checkbox.css" rel="stylesheet">
+
+    <link href="~/Content/Admin/css/plugins/clockpicker/clockpicker.css" rel="stylesheet">
+
+    <link href="~/Content/Admin/css/plugins/daterangepicker/daterangepicker-bs3.css" rel="stylesheet">
+
+    <link href="~/Content/Admin/css/plugins/select2/select2.min.css" rel="stylesheet">
+
+    <link href="~/Content/Admin/css/plugins/touchspin/jquery.bootstrap-touchspin.min.css" rel="stylesheet">
+
+    <link href="~/Content/Admin/css/plugins/dualListbox/bootstrap-duallistbox.min.css" rel="stylesheet">
+
+    <link href="~/Content/Admin/css/animate.css" rel="stylesheet">
+    <link href="~/Content/Admin/css/style.css" rel="stylesheet">
+
+</head>
+
+<body class="gray-bg">
+
+    <div class="middle-box text-center loginscreen   animated fadeInDown">
+        <div>
+            <div>
+                <h1 class="logo-name">SCRAP</h1>
+            </div>
+            <h3>Đăng ký Scrap</h3>
+            <p>Chào mừng bạn đến trang đăng ký</p>
+            @if(ViewBag.Mess != null)
+            {
+                <p style="color:red">@ViewBag.MessError</p>
+            }
+            else
+            {
+                <p>@ViewBag.Mess</p>
+            }
+            @using (Html.BeginForm("Signup", "Admin", FormMethod.Post, new { @class = "m-t", role = "form" }))
+            {
+
+                <div class="form-group">
+                    @Html.TextBox("txtFullName", null, new { @class = "form-control", placeholder = "Fullname", required = "required", type = "text" })
+                </div>
+                <div class="form-group">
+                    @Html.TextBox("txtEmail", null, new { @class = "form-control", placeholder = "Email", required = "required", type = "email" })
+                </div>
+                <div class="form-group">
+                    @Html.TextBox("txtPhone", null, new
+                    {
+                        @class = "form-control",
+                        placeholder = "Number phone",
+                        required = "required",
+                        type = "text",
+                        pattern = @"^(0|\+84)[3|5|7|8|9][0-9]{8}$",
+                        title = "Số điện thoại phải đúng định dạng Việt Nam, bắt đầu bằng 0 hoặc +84 và có 10 chữ số."
+                    })
+                </div>
+
+                <div class="form-group">
+                    @Html.TextBox("txtPassword", null, new { @class = "form-control", placeholder = "Password", required = "required", type = "password" })
+                </div>
+                <div class="form-group">
+                    @Html.TextBox("txtConfirm", null, new { @class = "form-control", placeholder = "Confirm password", required = "required", type = "password" })
+                </div>
+                <div class="form-group">
+                    @Html.DropDownList("Gender", new SelectList(new List<SelectListItem>
+                      {
+                          new SelectListItem { Text = "Nam", Value = "Nam" },
+                          new SelectListItem { Text = "Nữ", Value = "Nữ" },
+                      }, "Value", "Text"), "Giới tính", new { @class = "select2_demo_3 form-control", required = "required" })
+                </div>
+                <div class="form-group">
+                    @Html.TextBox("txtAddress", null, new { @class = "form-control", placeholder = "Address", required = "required", type = "text" })
+                </div>
+                <div class="form-group" id="data_2">
+                    <label class="font-normal">Năm sinh</label>
+                    <div class="input-group date">
+                        <span class="input-group-addon"><i class="fa fa-calendar"></i></span><input name="txtBirthDay" type="text" class="form-control" value="02/11/2003">
+                    </div>
+                </div>
+                <div class="form-group">
+                    @Html.DropDownList("Role", new SelectList(new List<SelectListItem>
+                      {
+                          new SelectListItem { Text = "driver", Value = "driver" },
+                          new SelectListItem { Text = "collector", Value = "collector" },
+                          new SelectListItem { Text = "accountant", Value = "accountant" }
+                      }, "Value", "Text"), "Cấp quyền", new { @class = "select2_demo_3 form-control", required = "required" })
+                </div>
+
+                <button type="submit" class="btn btn-primary block full-width m-b">Đăng ký</button>
+
+                <p class="text-muted text-center"><small>Đã có tài khoản?</small></p>
+                <a class="btn btn-sm btn-white btn-block" href="@Url.Action("Index", "Admin")">Trởi về</a>
+            }
+            <p class="m-t">
+                <small>
+                    Bản quyền của Scrap ® 2024.
+                </small>
+            </p>
+        </div>
+    </div>
+
+    <!-- Mainly scripts -->
+    <script src="~/Content/Admin/js/jquery-3.1.1.min.js"></script>
+    <script src="~/Content/Admin/js/bootstrap.min.js"></script>
+    <script src="~/Content/Admin/js/inspinia.js"></script>
+    <script src="~/Content/Admin/js/plugins/pace/pace.min.js"></script>
+    <script src="~/Content/Admin/js/plugins/slimscroll/jquery.slimscroll.min.js"></script>
+
+    <!-- Chosen -->
+    <script src="~/Content/Admin/js/plugins/chosen/chosen.jquery.js"></script>
+
+    <!-- JSKnob -->
+    <script src="~/Content/Admin/js/plugins/jsKnob/jquery.knob.js"></script>
+
+    <!-- Input Mask-->
+    <script src="~/Content/Admin/js/plugins/jasny/jasny-bootstrap.min.js"></script>
+
+    <!-- Data picker -->
+    <script src="~/Content/Admin/js/plugins/datapicker/bootstrap-datepicker.js"></script>
+
+    <!-- NouSlider -->
+    <script src="~/Content/Admin/js/plugins/nouslider/jquery.nouislider.min.js"></script>
+
+    <!-- Switchery -->
+    <script src="~/Content/Admin/js/plugins/switchery/switchery.js"></script>
+
+    <!-- IonRangeSlider -->
+    <script src="~/Content/Admin/js/plugins/ionRangeSlider/ion.rangeSlider.min.js"></script>
+
+    <!-- iCheck -->
+    <script src="~/Content/Admin/js/plugins/iCheck/icheck.min.js"></script>
+
+    <!-- MENU -->
+    <script src="~/Content/Admin/js/plugins/metisMenu/jquery.metisMenu.js"></script>
+
+    <!-- Color picker -->
+    <script src="~/Content/Admin/js/plugins/colorpicker/bootstrap-colorpicker.min.js"></script>
+
+    <!-- Clock picker -->
+    <script src="~/Content/Admin/js/plugins/clockpicker/clockpicker.js"></script>
+
+    <!-- Image cropper -->
+    <script src="~/Content/Admin/js/plugins/cropper/cropper.min.js"></script>
+
+    <!-- Date range use moment.js same as full calendar plugin -->
+    <script src="~/Content/Admin/js/plugins/fullcalendar/moment.min.js"></script>
+
+    <!-- Date range picker -->
+    <script src="~/Content/Admin/js/plugins/daterangepicker/daterangepicker.js"></script>
+
+    <!-- Select2 -->
+    <script src="~/Content/Admin/js/plugins/select2/select2.full.min.js"></script>
+
+    <!-- TouchSpin -->
+    <script src="~/Content/Admin/js/plugins/touchspin/jquery.bootstrap-touchspin.min.js"></script>
+
+    <!-- Tags Input -->
+    <script src="~/Content/Admin/js/plugins/bootstrap-tagsinput/bootstrap-tagsinput.js"></script>
+
+    <!-- Dual Listbox -->
+    <script src="~/Content/Admin/js/plugins/dualListbox/jquery.bootstrap-duallistbox.js"></script>
+
+    <script>
+        $(document).ready(function () {
+            $('.i-checks').iCheck({
+                checkboxClass: 'icheckbox_square-green',
+                radioClass: 'iradio_square-green',
+            });
+        });
+        $('#data_2 .input-group.date').datepicker({
+            startView: 1,
+            todayBtn: "linked",
+            keyboardNavigation: false,
+            forceParse: false,
+            autoclose: true,
+            format: "dd/mm/yyyy"
+        });
+
+
+    </script>
+
+
+</body>
+
+</html>

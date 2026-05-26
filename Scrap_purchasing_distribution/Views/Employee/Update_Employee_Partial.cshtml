@@ -1,0 +1,124 @@
+﻿<div class="row">
+    <div class="col-lg-12">
+        <div class="ibox float-e-margins">
+            <div class="ibox-title">
+                <h5>Cập nhật thông tin nhân viên</h5>
+                @if (ViewBag.MessUpdate != null)
+                {
+                    <p style="color:green; text-align:center;">@ViewBag.MessUpdate</p>
+                }
+                else
+                {
+                    <p style="color:red; text-align:center">@ViewBag.ErrorUpdate</p>
+                }
+                <div class="ibox-tools">
+                    <a class="collapse-link">
+                        <i class="fa fa-chevron-up"></i>
+                    </a>
+                    <a class="dropdown-toggle" data-toggle="dropdown" href="#">
+                        <i class="fa fa-wrench"></i>
+                    </a>
+                    <ul class="dropdown-menu dropdown-user">
+                        <li>
+                            <a href="#">Config option 1</a>
+                        </li>
+                        <li>
+                            <a href="#">Config option 2</a>
+                        </li>
+                    </ul>
+                    <a class="close-link">
+                        <i class="fa fa-times"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="ibox-content">
+                @using (Html.BeginForm("Update_Employee", "Employee", FormMethod.Post, new { @class = "form-horizontal" }))
+                {
+                    <div class="form-group">
+
+                        <label class="col-sm-2 control-label">Email</label>
+                        <div class="col-sm-10">
+                            @Html.TextBox("txtEmail", null, new { @class = "form-control", placeholder = "huudanh@gmail.com", required = "required", type = "email" })
+                        </div>
+                    </div>
+                    <div class="hr-line-dashed"></div>
+                    <div class="form-group">
+                        <label class="col-sm-2 control-label">New Email</label>
+                        <div class="col-sm-10">
+                            @Html.TextBox("txtNewEmail", null, new { @class = "form-control", placeholder = "nthdanh@gmail.com", required = "required", type = "email" })
+                        </div>
+                    </div>
+                    <div class="hr-line-dashed"></div>
+                    <div class="form-group">
+                        <label class="col-sm-2 control-label">Full Name</label>
+                        <div class="col-sm-10">
+                            @Html.TextBox("txtFullName", null, new { @class = "form-control", placeholder = "Nguyễn Tấn Hữu Danh", required = "required", type = "text" })
+                        </div>
+                    </div>
+                    <div class="hr-line-dashed"></div>
+                    <div class="form-group">
+                        <label class="col-sm-2 control-label">Phone number</label>
+                        <div class="col-sm-10">
+                            @Html.TextBox("txtPhone", null, new
+                           {
+                               @class = "form-control",
+                               required = "required",
+                               type = "text",
+                               pattern = @"^(0|\+84)[3|5|7|8|9][0-9]{8}$",
+                               title = "Số điện thoại phải đúng định dạng Việt Nam, bắt đầu bằng 0 hoặc +84 và có 10 chữ số."
+                           })
+                        </div>
+                    </div>
+                    <div class="hr-line-dashed"></div>
+                    <div class="form-group">
+                        <label class="col-sm-2 control-label">Giới tính</label>
+                        <div class="col-sm-10">
+                            @Html.DropDownList("Gender", new SelectList(new List<SelectListItem>
+                              {
+                                  new SelectListItem { Text = "Nam", Value = "Nam" },
+                                  new SelectListItem { Text = "Nữ", Value = "Nữ" },
+                              }, "Value", "Text"), "Giới tính", new { @class = "select2_demo_3 form-control", required = "required" })
+                        </div>
+                    </div>
+                    <div class="hr-line-dashed"></div>
+                    <div class="form-group" id="data_2">
+                        <label class="col-sm-2 control-label">Năm sinh</label>
+                        <div class="input-group date">
+                            <span class="input-group-addon"><i class="fa fa-calendar"></i></span><input name="txtBirthDay" type="text" class="form-control" value="02/11/2003">
+                        </div>
+                    </div>
+                    <div class="hr-line-dashed"></div>
+                    <div class="form-group">
+                        <label class="col-sm-2 control-label">Address</label>
+                        <div class="col-sm-10">
+                            @Html.TextBox("txtAddress", null, new { @class = "form-control", required = "required", type = "text" })
+                        </div>
+                    </div>
+                    <div class="hr-line-dashed"></div>
+                    <div class="form-group">
+                        <label class="col-sm-2 control-label">Role</label>
+                        <div class="col-sm-10">
+                            @Html.DropDownList("Role", new SelectList(new List<SelectListItem>
+                             {
+                                 new SelectListItem { Text = "admin", Value = "admin" },
+                                 new SelectListItem { Text = "driver", Value = "driver" },
+                                 new SelectListItem { Text = "collector", Value = "collector" },
+                                 new SelectListItem { Text = "accountant", Value = "accountant" }
+                             }, "Value", "Text"), "Cấp quyền", new { @class = "select2_demo_3 form-control", required = "required" })
+
+                        </div>
+
+                    </div>
+                    <div class="hr-line-dashed"></div>
+                    <div class="form-group">
+                        <div class="col-sm-4 col-sm-offset-2">
+                            <button type="submit" class="btn btn-w-m btn-primary">Lưu</button>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+

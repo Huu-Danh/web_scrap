@@ -1,0 +1,154 @@
+﻿
+@{
+    ViewBag.Title = "getRevenueAndProfitStatistics";
+    Layout = "~/Views/Shared/AdminLayout.cshtml";
+}
+@model Scrap_purchasing_distribution.Models.FinancialStatistics
+<div class="row wrapper border-bottom white-bg page-heading">
+    <div class="col-sm-4">
+        <h2>Thống kê</h2>
+        <ol class="breadcrumb">
+            <li>
+                <a href="index.html">Home</a>
+            </li>
+            <li>
+                <a href="index.html">Thống kê</a>
+            </li>
+            <li class="active">
+                <strong>Thống kê doanh thu</strong>
+            </li>
+        </ol>
+    </div>
+    <div class="col-sm-8">
+        <div class="title-action">
+            <a href="" class="btn btn-primary">Refresh</a>
+        </div>
+    </div>
+</div>
+
+<div class="wrapper wrapper-content">
+    <div class="row">
+        <div class="col-lg-3">
+            <div class="ibox float-e-margins">
+                <div class="ibox-title">
+                    <span class="label label-success pull-right">@Model.Data.Period.Type</span>
+                    <h5>Thu nhập</h5>
+                </div>
+                <div class="ibox-content">
+                    <h1 class="no-margins">@Model.Data.Revenue.Total.ToString("#,0")</h1>
+                    <small>Tổng doanh thu</small>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-3">
+            <div class="ibox float-e-margins">
+                <div class="ibox-title">
+                    <span class="label label-info pull-right">month</span>
+                    <h5>Đơn đặt hàng</h5>
+                </div>
+                <div class="ibox-content">
+                    <h1 class="no-margins">@Model.Data.Revenue.OrderCount</h1>
+                    <small>Đơn hàng</small>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-3">
+            <div class="ibox float-e-margins">
+                <div class="ibox-title">
+                    <span class="label label-primary pull-right">today</span>
+                    <h5>Vào xem</h5>
+                </div>
+                <div class="ibox-content">
+                    <h1 class="no-margins">106,120</h1>
+                    <small>Vào xem</small>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-3">
+            <div class="ibox float-e-margins">
+                <div class="ibox-title">
+                    <span class="label label-danger pull-right">month</span>
+                    <h5>Vốn thu mua</h5>
+                </div>
+                <div class="ibox-content">
+                    <h1 class="no-margins">@Model.Data.Expenses.Total.ToString("#,0")</h1>
+                    <small>Tổng vốn thu mua</small>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+
+        <div class="col-lg-12">
+            <div class="ibox float-e-margins">
+                <div class="ibox-title">
+                    <h5>Bảng doanh thu theo @Model.Data.Period.Type</h5>
+                    <div class="ibox-tools">
+                        <a class="collapse-link">
+                            <i class="fa fa-chevron-up"></i>
+                        </a>
+                        <a class="dropdown-toggle" data-toggle="dropdown" href="#">
+                            <i class="fa fa-wrench"></i>
+                        </a>
+                        <ul class="dropdown-menu dropdown-user">
+                            <li>
+                                <a href="#">Config option 1</a>
+                            </li>
+                            <li>
+                                <a href="#">Config option 2</a>
+                            </li>
+                        </ul>
+                        <a class="close-link">
+                            <i class="fa fa-times"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="ibox-content">
+                    <div class="row">
+                        @using (Html.BeginForm("getRevenueAndProfitStatistics", "Accountant", FormMethod.Post, new { @class = "form-horizontal" }))
+                        {
+                            <div class="col-sm-9 m-b-xs">
+                                <div data-toggle="buttons" class="btn-group">
+                                    <label class="btn btn-sm btn-white"> <input type="radio" id="option1" name="options" value="date">Ngày</label>
+                                    <label class="btn btn-sm btn-white active"> <input type="radio" id="option2" name="options" value="month">Tháng</label>
+                                    <label class="btn btn-sm btn-white"> <input type="radio" id="option3" name="options" value="year">Năm</label>
+                                </div>
+                            </div>
+                            <div class="col-sm-5 m-b-xs">
+                                <input name="txtDate" type="date" required class="form-control">
+                            </div>
+                            <div class="col-sm-3">
+                                <div class="input-group">
+                                    <input type="submit" value="Lọc" class="btn btn-primary" />
+                                </div>
+                            </div>
+                        }
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <th>Tổng doanh thu</th>
+                                    <th>Tổng vốn thu mua</th>
+                                    <th>Số lượng đơn hàng</th>
+                                    <th>Số lượng thu</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>@Model.Data.Revenue.Total.ToString("#,0") VNĐ</td>
+                                    <td>@Model.Data.Expenses.Total.ToString("#,0") VNĐ</td>
+                                    <td>@Model.Data.Revenue.OrderCount</td>
+                                    <td>@Model.Data.Expenses.ScheduleCount</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <strong>Lợi nhuận:</strong> @Model.Data.Profit.ToString("#,0") VNĐ
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>

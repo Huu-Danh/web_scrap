@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.11.35208.52
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Scrap_purchasing_distribution", "Scrap_purchasing_distribution\Scrap_purchasing_distribution.csproj", "{BDAD76EA-691C-4AFB-98B2-05207E875944}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{BDAD76EA-691C-4AFB-98B2-05207E875944}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{BDAD76EA-691C-4AFB-98B2-05207E875944}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{BDAD76EA-691C-4AFB-98B2-05207E875944}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{BDAD76EA-691C-4AFB-98B2-05207E875944}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {F061887B-D9C5-4BCE-9589-40A8A2158785}
+	EndGlobalSection
+EndGlobal

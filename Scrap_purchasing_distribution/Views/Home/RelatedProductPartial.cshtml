@@ -1,0 +1,27 @@
+﻿@model List<Scrap_purchasing_distribution.Models.Product>
+<!-- latest posts -->
+<div class="latest-posts blog-right-single">
+    <div class="comments-grid-right ">
+        <h4 class="">Sản phẩm liên quan</h4>
+    </div>
+    @foreach (var item in Model)
+    {
+        <div class="blog-right-side-post  ">
+            <div class=" single-blog-image">
+                <a href="@Url.Action("Details","Home", new {pName = item.Name})">
+                    <img src="~/Content/images/Scrap/@item.imageForWeb" class="img-responsive" alt="">
+                </a>
+            </div>
+            <div class="single-blog-left">
+                <h6>
+                    <a href="@Url.Action("Details","Home", new {pName = item.Name})" class="">
+                        @item.Name
+                    </a>
+                </h6>
+
+                <span class="">@item.SellPrice.ToString("#,0") VNĐ</span>
+            </div>
+        </div>
+    }
+</div>
+<!-- latest post//s -->

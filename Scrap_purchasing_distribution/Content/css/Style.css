@@ -1,0 +1,29 @@
+﻿body {
+}
+
+select {
+    outline: none;
+    padding: 14px;
+    border: 1px solid #dadada;
+    width: 100%;
+    font-size: 16px;
+    color: #777777;
+    margin-bottom: 1rem;
+    background: transparent;
+    line-height: 24px;
+    height: 50px;
+    appearance: none; /* Ẩn mũi tên mặc định trên trình duyệt */
+    -webkit-appearance: none; /* Safari và Chrome */
+    -moz-appearance: none; /* Firefox */
+    background-color: #ffffff; /* Màu nền */
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 5'%3E%3Cpath fill='%23777777' d='M2 0L0 2h4z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+    background-size: 10px;
+    border-radius: 5px; /* Bo góc */
+}
+
+    select:focus {
+        border-color: #5a9bf7;
+        box-shadow: 0 0 0 3px rgba(90, 155, 247, 0.3);
+    }

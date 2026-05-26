@@ -1,0 +1,137 @@
+﻿
+@{
+    ViewBag.Title = "ImportWarehouse";
+    Layout = "~/Views/Shared/AdminLayout.cshtml";
+}
+@model Scrap_purchasing_distribution.Models.ResponseCollection
+<div class="row wrapper border-bottom white-bg page-heading">
+    <div class="col-sm-4">
+        <h2>Nhập kho</h2>
+        <ol class="breadcrumb">
+            <li>
+                <a href="index.html">Home</a>
+            </li>
+            <li>
+                <a href="index.html">Nhập/Nhập kho</a>
+</li>
+            <li class="active">
+                <strong>Nhập kho</strong>
+            </li>
+        </ol>
+    </div>
+    <div class="col-sm-8">
+        <div class="title-action">
+            <a href="" class="btn btn-primary">Refresh</a>
+        </div>
+    </div>
+</div>
+@{
+    var mess = TempData["Mess"];
+    if (mess != null)
+    {
+        <h5 style="background-color: lightgreen; color: black; text-align: center; padding: 5px 10px; border-radius: 10px; display: block; width: fit-content; margin: 0 auto;">
+            @mess
+        </h5>
+
+
+    }
+}
+<div class="wrapper wrapper-content animated fadeInRight">
+
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="ibox float-e-margins">
+                <div class="ibox-title">
+                    <h5>Danh sách đơn đặt hàng trong ngày</h5>
+                    <div class="ibox-tools">
+                        <a class="collapse-link">
+                            <i class="fa fa-chevron-up"></i>
+                        </a>
+                        <a class="dropdown-toggle" data-toggle="dropdown" href="#">
+                            <i class="fa fa-wrench"></i>
+                        </a>
+                        <ul class="dropdown-menu dropdown-user">
+                            <li>
+                                <a href="#">Config option 1</a>
+                            </li>
+                            <li>
+                                <a href="#">Config option 2</a>
+                            </li>
+                        </ul>
+                        <a class="close-link">
+                            <i class="fa fa-times"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="ibox-content">
+
+                    <div class="table-responsive">
+                        <table class="table table-striped table-bordered table-hover dataTables-example">
+                            <thead>
+                                <tr>
+                                    <th>Nhân viên</th>
+                                    <th>Biển xe</th>
+                                    <th>SĐT khách hàng</th>
+                                    <th>Ngày thu</th>
+                                    <th>Phế liệu</th>
+                                    <th>Tổng tiền</th>
+                                    <th>Nhập kho</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @for (int i = 0; i < Model.Data.Count(); i++)
+                                {
+                                    foreach (var item in Model.Data[i].Schedules)
+                                    {
+                                        <tr class="gradeX">
+                                            <td>@Model.Data[i].CollectorName</td>
+                                            <td>@Model.Data[i].VehiclePlate</td>
+                                            <td>@item.Properties.PhoneNumber</td>
+                                            <td class="center">@item.Properties.Date</td>
+                                            <td class="center">
+                                                @string.Join(" - ", @item.Properties.ScrapItems
+                                                .Replace("[", "")
+                                                .Replace("]", "")
+                                                .Split(new[] { "},{" }, StringSplitOptions.None)
+                                                .Select(scrapItem =>  // Đổi tên biến ở đây để tránh trùng lặp
+                                                {
+                                                var cleanItem = scrapItem.Replace("{", "").Replace("}", "").Trim();
+                                                var parts = cleanItem.Split(',');
+
+                                                var name = parts[0].Split(':')[1].Replace("\"", "").Trim();
+                                                var quantity = parts[1].Split(':')[1].Trim();
+
+                                                return $"name: {name}, quantity: {quantity}";
+                                                }))
+                                            </td>
+
+                                            <td class="center">@($"{item.Properties.Total:#,0} VNĐ")</td>
+                                            <td class="center">
+                                                <a class="btn btn-success btn-rounded" href="@Url.Action("createWarehouseReceipt", "Accountant", new {ScheduleId = item.ScheduleId})">Xác nhận</a>
+                                            </td>
+                                        </tr>
+                                    }
+
+                                }
+
+                            </tbody>
+                            <tfoot>
+                                <tr>
+                                    <th>Nhân viên</th>
+                                    <th>Biển xe</th>
+                                    <th>SĐT khách hàng</th>
+                                    <th>Ngày thu</th>
+                                    <th>Phế liệu</th>
+                                    <th>Tổng tiền</th>
+                                    <th>Nhập kho</th>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+

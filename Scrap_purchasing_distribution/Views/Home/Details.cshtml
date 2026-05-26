@@ -1,0 +1,90 @@
+﻿
+@{
+    ViewBag.Title = "Details";
+    Layout = "~/Views/Shared/Layout1.cshtml";
+}
+@model Tuple<List<Scrap_purchasing_distribution.Models.Product>, Scrap_purchasing_distribution.Models.Product>
+<section class="w3l-inner-banner-main">
+    <div class="about-inner ">
+        <div class="container">
+            <ul class="breadcrumbs-custom-path">
+                <li class="right-side "><a href="@Url.Action("Index", "Home")" class="">Home <span class="fa fa-angle-right" aria-hidden="true"></span></a> <p></li>
+                <li class="active ">Phế liệu<span class="fa fa-angle-right" aria-hidden="true"></span></li>
+                <li class="active ">Chi tiết phế liệu</li>
+            </ul>
+        </div>
+
+    </div>
+    </div>
+</section>
+<section class="w3l-blog-single">
+    <div class="sec-padding ">
+        <div class="container">
+            <div class="main-titles-head text-center">
+                @{
+                    var mess = TempData["Mess"];
+                    if (mess != null)
+                    {
+                        <h5 style="background-color: lightgreen; color: black; display: inline-block; padding: 5px 10px; border-radius: 10px;">@mess</h5>
+                    }
+                }
+                <h3 class="header-name ">
+                    @Model.Item2.Name
+                </h3>
+                <p class="tiltle-para ">@Model.Item2.Type</p>
+                <div class="border-line "></div>
+                <div class="border-line2 "></div>
+            </div>
+            <div class="blog-grid">
+                <!--blog-grid-->
+                <div class="blog-left">
+                    <div class="blog-grid-one">
+                        <div class=" blog-blog">
+                            <a href="@Url.Action("Details", "Home", new { pName = Model.Item2.Name })"><img src="~/Content/images/Scrap/@Model.Item2.imageForWeb" alt=" " class="img-responsive"></a>
+                            <div class="image-up">
+                                <ul>
+                                    <li class="">
+                                        <p class="blog-para  price">@Model.Item2.SellPrice.ToString("#,0") VNĐ</p>
+                                    </li>
+                                    <li class="">
+                                        <p class="blog-para ">Số lượng:  @Model.Item2.Quantity (kg)</p>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="blog-w3three-img blog-right-single">
+                            <h4>
+                                <a href="@Url.Action("Details", "Home", new { pName = Model.Item2.Name })" class="">
+                                    Mô tả
+                                </a>
+                            </h4>
+                            <p class="para ">
+                                @Model.Item2.Description
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+                <!-- blog-grid// -->
+
+                <div class="blog-right">
+                    <!-- Subscribe -->
+                    <div class="blog-right-single subscribe-grid">
+                        <div class="comments-grid-right ">
+                            <a href="@Url.Action("AddCart", "Cart", new {@name = Model.Item2.Name, @strUrl = Request.Url.ToString()})" class="action-button btn mt-4">Thêm giỏ hàng</a>
+                        </div>
+
+                    </div>
+                    @Html.Partial("RelatedProductPartial", Model.Item1.ToList())
+
+                </div>
+                <!-- left-grid// -->
+
+            </div>
+        </div>
+    </div>
+</section>
+
+
+
+
