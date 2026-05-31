@@ -1,0 +1,173 @@
+﻿@model Scrap_purchasing_distribution.Models.RagDocuments.RagDocumentImportViewModel
+@{
+    ViewBag.Title = "Dữ liệu chatbot";
+    Layout = "~/Views/Shared/AdminLayout.cshtml";
+}
+
+<div class="row wrapper border-bottom white-bg page-heading">
+    <div class="col-sm-8">
+        <h2>Dữ liệu chatbot</h2>
+        <ol class="breadcrumb">
+            <li><a href="@Url.Action("Index", "Admin")">Home</a></li>
+            <li>AI Chatbot</li>
+            <li class="active"><strong>Dữ liệu chatbot</strong></li>
+        </ol>
+    </div>
+</div>
+
+<div class="wrapper wrapper-content animated fadeInRight">
+    @if (Model != null && Model.LastSuccess.HasValue)
+    {
+        if (Model.LastSuccess.Value)
+        {
+            <div class="alert alert-success">
+                <strong>@Model.LastMessage</strong>
+                @if (Model.LastIngestResult != null)
+                {
+                    <ul class="m-t-sm m-b-none">
+                        <li><strong>Source:</strong> @Model.LastIngestResult.Source</li>
+                        <li><strong>Số chunk:</strong> @Model.LastIngestResult.ChunksCreated</li>
+                        <li><strong>Tổng token:</strong> @Model.LastIngestResult.TotalTokens</li>
+                    </ul>
+                }
+                @if (Model.LastDeleteResult != null)
+                {
+                    <ul class="m-t-sm m-b-none">
+                        <li><strong>Source:</strong> @Model.LastDeleteResult.Source</li>
+                        <li><strong>Đã xóa:</strong> @Model.LastDeleteResult.Deleted chunk</li>
+                    </ul>
+                }
+            </div>
+        }
+        else
+        {
+            <div class="alert alert-danger">
+                <strong>@Model.LastMessage</strong>
+            </div>
+        }
+    }
+
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="ibox float-e-margins">
+                <div class="ibox-title">
+                    <h5><i class="fa fa-upload"></i> Upload PDF / DOCX</h5>
+                </div>
+                <div class="ibox-content">
+                    <p class="text-muted">Tải lên tài liệu để chatbot học nội dung. Hỗ trợ .pdf và .docx (tối đa 25 MB).</p>
+                    @using (Html.BeginForm("Upload", "RagDocument", FormMethod.Post, new { enctype = "multipart/form-data", @class = "form-horizontal" }))
+                    {
+                        <div class="form-group">
+                            <label class="col-sm-2 control-label">Tệp tài liệu</label>
+                            <div class="col-sm-10">
+                                <input type="file" name="file" class="form-control" accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document" required />
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="col-sm-2 control-label">Source (tùy chọn)</label>
+                            <div class="col-sm-10">
+                                <input type="text" name="source" class="form-control" maxlength="512" placeholder="Để trống sẽ dùng tên tệp" value="@Model.UploadSource" />
+                                <span class="help-block m-b-none">Tối đa 512 ký tự. Dùng để nhận diện và xóa dữ liệu sau này.</span>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="col-sm-2 control-label">Ghi chú</label>
+                            <div class="col-sm-10">
+                                <input type="text" name="note" class="form-control" placeholder="Ghi chú metadata (tùy chọn)" value="@Model.UploadNote" />
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <div class="col-sm-offset-2 col-sm-10">
+                                <button type="submit" class="btn btn-primary"><i class="fa fa-cloud-upload"></i> Import tài liệu</button>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="ibox float-e-margins">
+                <div class="ibox-title">
+                    <h5><i class="fa fa-file-text-o"></i> Import nội dung văn bản</h5>
+                </div>
+                <div class="ibox-content">
+                    <p class="text-muted">Dán trực tiếp nội dung văn bản vào chatbot (FAQ, chính sách, hướng dẫn...).</p>
+                    @using (Html.BeginForm("ImportText", "RagDocument", FormMethod.Post, new { @class = "form-horizontal" }))
+                    {
+                        <div class="form-group">
+                            <label class="col-sm-2 control-label">Source</label>
+                            <div class="col-sm-10">
+                                <input type="text" name="source" class="form-control" maxlength="512" placeholder="Ví dụ: faq-thu-gom-2026" value="@Model.TextSource" required />
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="col-sm-2 control-label">Nội dung</label>
+                            <div class="col-sm-10">
+                                <textarea name="text" class="form-control" rows="8" placeholder="Nhập nội dung cần import..." required>@Model.TextContent</textarea>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="col-sm-2 control-label">Ghi chú</label>
+                            <div class="col-sm-10">
+                                <input type="text" name="note" class="form-control" placeholder="Ghi chú metadata (tùy chọn)" value="@Model.TextNote" />
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <div class="col-sm-offset-2 col-sm-10">
+                                <button type="submit" class="btn btn-primary"><i class="fa fa-plus-circle"></i> Import nội dung</button>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="ibox float-e-margins">
+                <div class="ibox-title">
+                    <h5><i class="fa fa-trash-o"></i> Xóa theo source</h5>
+                </div>
+                <div class="ibox-content">
+                    <p class="text-muted">Xóa toàn bộ chunk đã index theo tên nguồn (source).</p>
+                    @using (Html.BeginForm("DeleteSource", "RagDocument", FormMethod.Post, new { @class = "form-horizontal", id = "deleteSourceForm" }))
+                    {
+                        <div class="form-group">
+                            <label class="col-sm-2 control-label">Source</label>
+                            <div class="col-sm-10">
+                                <input type="text" name="source" id="deleteSourceInput" class="form-control" maxlength="512" placeholder="Nhập source cần xóa" value="@Model.DeleteSource" required />
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <div class="col-sm-offset-2 col-sm-10">
+                                <button type="submit" class="btn btn-danger" id="deleteSourceBtn"><i class="fa fa-trash"></i> Xóa khỏi chatbot</button>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            $('#deleteSourceForm').on('submit', function (e) {
+                var source = $('#deleteSourceInput').val();
+                if (!source || !source.trim()) {
+                    return true;
+                }
+
+                var confirmed = confirm('Bạn có chắc muốn xóa toàn bộ dữ liệu chatbot của source "' + source.trim() + '"?');
+                if (!confirmed) {
+                    e.preventDefault();
+                }
+            });
+        });
+    </script>
+}

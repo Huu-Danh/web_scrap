@@ -177,6 +177,7 @@
     <Compile Include="Controllers\EmployeeController.cs" />
     <Compile Include="Controllers\HomeController.cs" />
     <Compile Include="Controllers\ProductManagementController.cs" />
+    <Compile Include="Controllers\RagDocumentController.cs" />
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
@@ -194,6 +195,9 @@
     <Compile Include="Models\Order.cs" />
     <Compile Include="Models\OrderProperties.cs" />
     <Compile Include="Models\Product.cs" />
+    <Compile Include="Models\RagDocuments\RagDeleteResponse.cs" />
+    <Compile Include="Models\RagDocuments\RagDocumentImportViewModel.cs" />
+    <Compile Include="Models\RagDocuments\RagIngestResponse.cs" />
     <Compile Include="Models\ScrapItem.cs" />
     <Compile Include="Models\UnassignedUsers.cs" />
     <Compile Include="Models\Vehicles.cs" />
@@ -1792,6 +1796,7 @@
     <Content Include="Views\ProductManagement\Delete_Scrap_Partial.cshtml" />
     <Content Include="Views\ProductManagement\Update_Scrap.cshtml" />
     <Content Include="Views\ProductManagement\Delete_Scrap.cshtml" />
+    <Content Include="Views\RagDocument\Index.cshtml" />
     <Content Include="Views\Employee\Update_Employee.cshtml" />
     <Content Include="Views\Employee\Delete_Employee.cshtml" />
     <Content Include="Views\Admin\Delete_Collection_Vehicle.cshtml" />

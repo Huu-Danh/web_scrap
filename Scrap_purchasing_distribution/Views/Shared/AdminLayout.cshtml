@@ -147,6 +147,12 @@
                                 <li><a href="@Url.Action("Assign_DriverAndCollector", "Admin")">Phân công thu gom</a></li>
                             </ul>
                         </li>
+                        <li>
+                            <a href="#"><i class="fa fa-comments"></i> <span class="nav-label">AI Chatbot</span><span class="fa arrow"></span></a>
+                            <ul class="nav nav-second-level collapse">
+                                <li><a href="@Url.Action("Index", "RagDocument")">Dữ liệu chatbot</a></li>
+                            </ul>
+                        </li>
                     }
 
 </div>
@@ -276,6 +282,7 @@
                 </nav>
             </div>
             @RenderBody()
+            @RenderSection("Scripts", required: false)
             <div class="footer">
                 <div class="pull-right">
                     10gb of <strong>250gb</strong> free.
