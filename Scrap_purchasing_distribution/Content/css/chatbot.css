@@ -152,34 +152,6 @@
     color: #fff;
 }
 
-.consultant-chat__quick-actions {
-    display: flex;
-    gap: 8px;
-    flex-wrap: wrap;
-    padding: 12px 14px;
-    border-top: 1px solid #e8eee8;
-    background: #fff;
-}
-
-.consultant-chat__quick-actions button {
-    flex: 1 1 calc(50% - 8px);
-    min-width: 120px;
-    min-height: 36px;
-    border: 1px solid #d7e6d7;
-    border-radius: 6px;
-    background: #f6fbf6;
-    color: #1f693c;
-    font-size: 13px;
-    font-weight: 600;
-    cursor: pointer;
-}
-
-.consultant-chat__quick-actions button:hover,
-.consultant-chat__quick-actions button:focus {
-    border-color: #1f8f4d;
-    outline: none;
-}
-
 .consultant-chat__form {
     display: flex;
     gap: 8px;

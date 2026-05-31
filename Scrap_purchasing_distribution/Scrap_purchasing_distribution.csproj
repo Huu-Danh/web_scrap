@@ -173,6 +173,7 @@
     <Compile Include="Controllers\AccountantController.cs" />
     <Compile Include="Controllers\AdminController.cs" />
     <Compile Include="Controllers\CartController.cs" />
+    <Compile Include="Controllers\ConsultantChatController.cs" />
     <Compile Include="Controllers\EmployeeController.cs" />
     <Compile Include="Controllers\HomeController.cs" />
     <Compile Include="Controllers\ProductManagementController.cs" />
@@ -180,6 +181,10 @@
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
     <Compile Include="Models\BrokenReport.cs" />
+    <Compile Include="Models\Chatbot\ConsultantChatRequest.cs" />
+    <Compile Include="Models\Chatbot\RagChatRequest.cs" />
+    <Compile Include="Models\Chatbot\RagChatResponse.cs" />
+    <Compile Include="Models\Chatbot\RetrievedChunk.cs" />
     <Compile Include="Models\CollectionList.cs" />
     <Compile Include="Models\Customer.cs" />
     <Compile Include="Models\FinancialStatistics.cs" />

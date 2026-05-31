@@ -20,16 +20,9 @@
             </div>
         </div>
 
-        <div class="consultant-chat__quick-actions">
-            <button type="button" data-chat-question="Báo giá phế liệu">Báo giá</button>
-            <button type="button" data-chat-question="Đặt lịch thu gom">Đặt lịch</button>
-            <button type="button" data-chat-question="Phân loại phế liệu">Phân loại</button>
-            <button type="button" data-chat-question="Liên hệ nhân viên">Liên hệ</button>
-        </div>
-
         <form class="consultant-chat__form" data-chat-form>
             <input type="text" placeholder="Nhập câu hỏi..." autocomplete="off" data-chat-input />
-            <button type="submit" aria-label="Gửi tin nhắn">Gửi</button>
+            <button type="submit" aria-label="Gửi tin nhắn" data-chat-submit>Gửi</button>
         </form>
     </section>
 </div>
@@ -43,10 +36,31 @@
 
         root.dataset.ready = "true";
 
+        var SESSION_KEY = "scrapbike_chat_session_id";
+        var SEND_URL = "@Url.Action("Send", "ConsultantChat")";
+        var ERROR_MESSAGE = "Hiện tại hệ thống tư vấn đang bận. Vui lòng thử lại sau.";
+
         var panel = root.querySelector("[data-chat-panel]");
         var messages = root.querySelector("[data-chat-messages]");
         var input = root.querySelector("[data-chat-input]");
         var form = root.querySelector("[data-chat-form]");
+        var submitButton = root.querySelector("[data-chat-submit]");
+        var isSending = false;
+
+        function getSessionId() {
+            var sessionId = localStorage.getItem(SESSION_KEY);
+            if (!sessionId) {
+                sessionId = "web-" + Date.now() + "-" + Math.random().toString(16).slice(2);
+                localStorage.setItem(SESSION_KEY, sessionId);
+            }
+            return sessionId;
+        }
+
+        function saveSessionId(sessionId) {
+            if (sessionId) {
+                localStorage.setItem(SESSION_KEY, sessionId);
+            }
+        }
 
         function openChat() {
             root.classList.add("consultant-chat--open");
@@ -57,45 +71,62 @@
             root.classList.remove("consultant-chat--open");
         }
 
+        function scrollToBottom() {
+            messages.scrollTop = messages.scrollHeight;
+        }
+
         function addMessage(text, type) {
             var item = document.createElement("div");
             item.className = "consultant-chat__message consultant-chat__message--" + type;
             item.textContent = text;
             messages.appendChild(item);
-            messages.scrollTop = messages.scrollHeight;
+            scrollToBottom();
+            return item;
         }
 
-        function normalizeText(value) {
-            return value.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d");
+        function addBotMessage(answer, sources) {
+            var item = document.createElement("div");
+            item.className = "consultant-chat__message consultant-chat__message--bot";
+
+            var answerNode = document.createElement("div");
+            answerNode.textContent = answer;
+            item.appendChild(answerNode);
+
+            if (sources && sources.length) {
+                var uniqueSources = [];
+                for (var i = 0; i < sources.length; i++) {
+                    var sourceName = sources[i].source || sources[i].Source || "";
+                    if (sourceName && uniqueSources.indexOf(sourceName) === -1) {
+                        uniqueSources.push(sourceName);
+                    }
+                }
+
+                if (uniqueSources.length) {
+                    var sourceNode = document.createElement("div");
+                    sourceNode.style.marginTop = "8px";
+                    sourceNode.style.fontSize = "12px";
+                    sourceNode.style.color = "#5a6b5e";
+                    sourceNode.textContent = "Nguồn: " + uniqueSources.join(", ");
+                    item.appendChild(sourceNode);
+                }
+            }
+
+            messages.appendChild(item);
+            scrollToBottom();
+            return item;
         }
 
-        function getReply(question) {
-            var text = normalizeText(question);
-
-            if (text.indexOf("gia") >= 0 || text.indexOf("bao") >= 0) {
-                return "Giá thu mua phụ thuộc loại phế liệu, khối lượng và tình trạng hàng. Bạn có thể gửi tên vật liệu, số kg ước tính và địa chỉ để nhận báo giá nhanh.";
-            }
-
-            if (text.indexOf("lich") >= 0 || text.indexOf("thu gom") >= 0 || text.indexOf("dat") >= 0) {
-                return "Để đặt lịch thu gom, bạn cho biết địa chỉ, số điện thoại, loại phế liệu và khung giờ mong muốn. Nhân viên sẽ xác nhận lại lịch hẹn.";
-            }
-
-            if (text.indexOf("phan loai") >= 0 || text.indexOf("rac") >= 0 || text.indexOf("nhua") >= 0 || text.indexOf("giay") >= 0 || text.indexOf("kim loai") >= 0) {
-                return "Nên tách riêng giấy, nhựa, kim loại, gỗ và vật liệu bẩn. Phế liệu khô, sạch và đã phân loại sẽ dễ kiểm đếm hơn.";
-            }
-
-            if (text.indexOf("lien he") >= 0 || text.indexOf("sdt") >= 0 || text.indexOf("zalo") >= 0 || text.indexOf("nhan vien") >= 0) {
-                return "Bạn có thể liên hệ hotline/Zalo 0395988320 hoặc vào trang Liên hệ để gửi thông tin chi tiết.";
-            }
-
-            if (text.indexOf("thanh toan") >= 0 || text.indexOf("tien") >= 0) {
-                return "Sau khi kiểm đếm và xác nhận đơn giá, hệ thống sẽ tính tổng tiền. Bạn có thể thanh toán theo hình thức đã thỏa thuận với nhân viên.";
-            }
-
-            return "Tôi đã ghi nhận câu hỏi. Bạn vui lòng cung cấp thêm loại phế liệu, khối lượng ước tính và địa chỉ để tôi tư vấn sát hơn.";
+        function setSendingState(sending) {
+            isSending = sending;
+            input.disabled = sending;
+            submitButton.disabled = sending;
         }
 
         function sendQuestion(question) {
+            if (isSending) {
+                return;
+            }
+
             var value = (question || input.value || "").trim();
             if (!value) {
                 return;
@@ -104,9 +135,45 @@
             addMessage(value, "user");
             input.value = "";
 
-            setTimeout(function () {
-                addMessage(getReply(value), "bot");
-            }, 300);
+            var loadingMessage = addMessage("Đang tư vấn...", "bot");
+            setSendingState(true);
+
+            fetch(SEND_URL, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    sessionId: getSessionId(),
+                    message: value
+                })
+            })
+                .then(function (response) {
+                    return response.json();
+                })
+                .then(function (data) {
+                    if (loadingMessage && loadingMessage.parentNode) {
+                        loadingMessage.parentNode.removeChild(loadingMessage);
+                    }
+
+                    if (data && data.success) {
+                        saveSessionId(data.sessionId);
+                        addBotMessage(data.answer || "", data.sources || []);
+                        return;
+                    }
+
+                    addMessage((data && data.message) || ERROR_MESSAGE, "bot");
+                })
+                .catch(function () {
+                    if (loadingMessage && loadingMessage.parentNode) {
+                        loadingMessage.parentNode.removeChild(loadingMessage);
+                    }
+                    addMessage(ERROR_MESSAGE, "bot");
+                })
+                .finally(function () {
+                    setSendingState(false);
+                    input.focus();
+                });
         }
 
         root.querySelector("[data-chat-open]").addEventListener("click", openChat);
@@ -116,12 +183,5 @@
             event.preventDefault();
             sendQuestion();
         });
-
-        var quickButtons = root.querySelectorAll("[data-chat-question]");
-        for (var i = 0; i < quickButtons.length; i++) {
-            quickButtons[i].addEventListener("click", function () {
-                sendQuestion(this.getAttribute("data-chat-question"));
-            });
-        }
     })();
 </script>
