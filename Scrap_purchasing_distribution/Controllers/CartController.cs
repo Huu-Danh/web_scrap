@@ -1,6 +1,7 @@
 ﻿using Microsoft.Ajax.Utilities;
 using Newtonsoft.Json;
 using Scrap_purchasing_distribution.Models;
+using Scrap_purchasing_distribution.Services;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -135,7 +136,7 @@ namespace Scrap_purchasing_distribution.Controllers
         [HttpPost]
         public async Task<ActionResult> Order(FormCollection f)
         {
-            var apiUrl = "http://localhost:333/customer/createOrder";
+            var apiUrl = ApiClient.Url("customer/createOrder");
             string way = f["txtWay"];
             string ward = f["wards"].Replace("Phường ", "").Replace("Xã ", "").Trim();
             string district = f["districts"].Replace("Quận ", "").Replace("Huyện ", "").Trim();
@@ -179,11 +180,10 @@ namespace Scrap_purchasing_distribution.Controllers
                 address = address
             };
 
-            var json = JsonConvert.SerializeObject(data);
-            var content = new StringContent(json, Encoding.UTF8, "application/json");
+            var content = ApiClient.JsonContent(data);
             try
             {
-                using (var client = new HttpClient())
+                using (var client = ApiClient.CreateClient())
                 {
                     var response = await client.PostAsync(apiUrl, content);
 
@@ -208,7 +208,7 @@ namespace Scrap_purchasing_distribution.Controllers
         [HttpPost]
         public async Task<ActionResult> ConfirmOrder(FormCollection f)
         {
-            var apiUrl = "http://localhost:333/customer/confirmOrder";
+            var apiUrl = ApiClient.Url("customer/confirmOrder");
             string email = f["Email"].ToString();
             string token = f["txtToken"].ToString();
             var data = new
@@ -217,11 +217,10 @@ namespace Scrap_purchasing_distribution.Controllers
                 token = token,
             };
 
-            var json = JsonConvert.SerializeObject(data);
-            var content = new StringContent(json, Encoding.UTF8, "application/json");
+            var content = ApiClient.JsonContent(data);
             try
             {
-                using (var client = new HttpClient())
+                using (var client = ApiClient.CreateClient())
                 {
                     var response = await client.PostAsync(apiUrl, content);
 
@@ -295,9 +294,9 @@ namespace Scrap_purchasing_distribution.Controllers
 
         private async Task<List<Product>> GetProduct()
         {
-            using (var client = new HttpClient())
+            using (var client = ApiClient.CreateClient())
             {
-                var apiUrl = "http://localhost:333/user/getAllScrap";
+                var apiUrl = ApiClient.Url("user/getAllScrap");
                 HttpResponseMessage response = await client.GetAsync(apiUrl);
                 if (response.IsSuccessStatusCode)
                 {

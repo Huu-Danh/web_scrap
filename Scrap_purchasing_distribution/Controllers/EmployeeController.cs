@@ -1,5 +1,6 @@
 ﻿using Newtonsoft.Json;
 using Scrap_purchasing_distribution.Models;
+using Scrap_purchasing_distribution.Services;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -33,9 +34,9 @@ namespace Scrap_purchasing_distribution.Controllers
 
         private async Task<List<Employee>> GetEmployees(string token)
         {
-            using (var client = new HttpClient())
+            using (var client = ApiClient.CreateClient())
             {
-                var apiUrl = "http://localhost:333/admin/getEmployees";
+                var apiUrl = ApiClient.Url("admin/getEmployees");
                 client.DefaultRequestHeaders.Add("Authorization", "Bearer " + token);
                 HttpResponseMessage response = await client.GetAsync(apiUrl);
                 if (response.IsSuccessStatusCode)
@@ -106,7 +107,7 @@ namespace Scrap_purchasing_distribution.Controllers
                 return View("Error");
             }
 
-            var apiUrl = $"http://localhost:333/admin/updateEmployee";
+            var apiUrl = ApiClient.Url($"admin/updateEmployee");
             var taiKhoan = Session["TaiKhoan"] as dynamic;
 
             if (taiKhoan == null)
@@ -137,12 +138,10 @@ namespace Scrap_purchasing_distribution.Controllers
                 isEnabled = IsEnabled
             };
 
-            var json = JsonConvert.SerializeObject(data);
-            var content = new StringContent(json, Encoding.UTF8, "application/json");
+            var content = ApiClient.JsonContent(data);
 
-            using (var client = new HttpClient())
+            using (var client = ApiClient.CreateClient(token))
             {
-                client.DefaultRequestHeaders.Authorization = new System.Net.Http.Headers.AuthenticationHeaderValue("Bearer", token);
 
                 try
                 {
@@ -214,7 +213,7 @@ namespace Scrap_purchasing_distribution.Controllers
                 return View("Error");
             }
 
-            var apiUrl = $"http://localhost:333/admin/deleteEmployee";
+            var apiUrl = ApiClient.Url($"admin/deleteEmployee");
             var taiKhoan = Session["TaiKhoan"] as dynamic;
 
             if (taiKhoan == null)
@@ -237,12 +236,10 @@ namespace Scrap_purchasing_distribution.Controllers
                 email = sEmail,
             };
 
-            var json = JsonConvert.SerializeObject(data);
-            var content = new StringContent(json, Encoding.UTF8, "application/json");
+            var content = ApiClient.JsonContent(data);
 
-            using (var client = new HttpClient())
+            using (var client = ApiClient.CreateClient(token))
             {
-                client.DefaultRequestHeaders.Authorization = new System.Net.Http.Headers.AuthenticationHeaderValue("Bearer", token);
 
                 try
                 {

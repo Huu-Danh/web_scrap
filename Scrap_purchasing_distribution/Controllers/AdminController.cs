@@ -2,6 +2,7 @@
 using Microsoft.Ajax.Utilities;
 using Newtonsoft.Json;
 using Scrap_purchasing_distribution.Models;
+using Scrap_purchasing_distribution.Services;
 using System;
 using System.Collections.Generic;
 using System.Globalization;
@@ -26,7 +27,7 @@ namespace Scrap_purchasing_distribution.Controllers
 
         public AdminController()
         {
-            httpClient = new HttpClient();
+            httpClient = ApiClient.CreateClient();
         }
 
         public ActionResult Index()
@@ -42,7 +43,7 @@ namespace Scrap_purchasing_distribution.Controllers
         [HttpPost]
         public async Task<ActionResult> Signin(FormCollection f)
         {
-            var apiUrl = "http://localhost:333/auth/signin";
+            var apiUrl = ApiClient.Url("auth/signin");
 
             // Lấy username và password từ form
             string sUsername = f["txtUsername"].ToString();
@@ -56,8 +57,7 @@ namespace Scrap_purchasing_distribution.Controllers
             };
 
             // Chuyển đổi dữ liệu thành JSON
-            var json = JsonConvert.SerializeObject(data);
-            var content = new StringContent(json, Encoding.UTF8, "application/json");
+            var content = ApiClient.JsonContent(data);
 
             // Gửi request POST tới API
             var response = await httpClient.PostAsync(apiUrl, content);
@@ -98,7 +98,7 @@ namespace Scrap_purchasing_distribution.Controllers
         [HttpPost]
         public async Task<ActionResult> Signup(FormCollection f)
         {
-            var apiUrl = "http://localhost:333/admin/createEmployee";
+            var apiUrl = ApiClient.Url("admin/createEmployee");
             string sFullName = f["txtFullName"].ToString();
             string sEmail = f["txtEmail"].ToString();
             string sPhone = f["txtPhone"].ToString();
@@ -127,8 +127,7 @@ namespace Scrap_purchasing_distribution.Controllers
                     roleName = sRole,
                 };
 
-                var json = JsonConvert.SerializeObject(data);
-                var content = new StringContent(json, Encoding.UTF8, "application/json");
+                var content = ApiClient.JsonContent(data);
 
                 var taiKhoan = Session["TaiKhoan"] as dynamic;
                 if (taiKhoan != null)
@@ -142,9 +141,8 @@ namespace Scrap_purchasing_distribution.Controllers
                     }
                     if (!string.IsNullOrEmpty(token))
                     {
-                        using (var client = new HttpClient())
+                        using (var client = ApiClient.CreateClient(token))
                         {
-                            client.DefaultRequestHeaders.Add("Authorization", "Bearer " + token);
                             var response = await client.PostAsync(apiUrl, content);
                             if (response.IsSuccessStatusCode)
                             {
@@ -178,7 +176,7 @@ namespace Scrap_purchasing_distribution.Controllers
         [HttpPost]
         public async Task<ActionResult> Forgot_Password(FormCollection f)
         {
-            var apiUrl = "http://localhost:333/auth/forgotPassword";
+            var apiUrl = ApiClient.Url("auth/forgotPassword");
             string sEmail = f["txtEmail"].ToString();
             if (!string.IsNullOrEmpty(sEmail))
             {
@@ -187,8 +185,7 @@ namespace Scrap_purchasing_distribution.Controllers
                     email = sEmail
                 };
                 // Chuyển đổi dữ liệu thành JSON
-                var json = JsonConvert.SerializeObject(data);
-                var content = new StringContent(json, Encoding.UTF8, "application/json");
+                var content = ApiClient.JsonContent(data);
 
                 // Gửi request POST tới API
                 var response = await httpClient.PostAsync(apiUrl, content);
@@ -215,7 +212,7 @@ namespace Scrap_purchasing_distribution.Controllers
         [HttpPost]
         public async Task<ActionResult> Reset_Password(FormCollection f)
         {
-            var apiUrl = "http://localhost:333/auth/resetPassword";
+            var apiUrl = ApiClient.Url("auth/resetPassword");
             string sEmail = TempData["Email"] as string;
             string sToken = f["txtToken"].ToString();
             string sNewPassword = f["txtNewPassword"].ToString();
@@ -228,8 +225,7 @@ namespace Scrap_purchasing_distribution.Controllers
                     newPassword = sNewPassword
                 };
                 // Chuyển đổi dữ liệu thành JSON
-                var json = JsonConvert.SerializeObject(data);
-                var content = new StringContent(json, Encoding.UTF8, "application/json");
+                var content = ApiClient.JsonContent(data);
 
                 // Gửi request POST tới API
                 var response = await httpClient.PutAsync(apiUrl, content);
@@ -265,11 +261,10 @@ namespace Scrap_purchasing_distribution.Controllers
 
                 if (!string.IsNullOrEmpty(token) && role == "admin")
                 {
-                    var apiUrl = "http://localhost:333/admin/getAllCollectionVehicles";
+                    var apiUrl = ApiClient.Url("admin/getAllCollectionVehicles");
 
-                    using (var client = new HttpClient())
-                    {
-                        client.DefaultRequestHeaders.Add("Authorization", "Bearer " + token); // Thêm token vào header
+                    using (var client = ApiClient.CreateClient(token))
+                    { // Thêm token vào header
 
                         try
                         {
@@ -313,7 +308,7 @@ namespace Scrap_purchasing_distribution.Controllers
         [HttpPost]
         public async Task<ActionResult> Create_Collection_Vehicle(FormCollection f)
         {
-            var apiUrl = "http://localhost:333/admin/createCollectionVehicle";
+            var apiUrl = ApiClient.Url("admin/createCollectionVehicle");
             string sVehiclePlate = f["txtVehiclePlate"].ToString();
             string sVehicleLoad = f["txtVehicleLoad"].ToString();
             string sEmail = f["txtEmail"].ToString();
@@ -327,8 +322,7 @@ namespace Scrap_purchasing_distribution.Controllers
                 };
 
                 // Chuyển đổi dữ liệu thành JSON
-                var json = JsonConvert.SerializeObject(data);
-                var content = new StringContent(json, Encoding.UTF8, "application/json");
+                var content = ApiClient.JsonContent(data);
                 // Lấy token từ session
                 var taiKhoan = Session["TaiKhoan"] as dynamic;
                 if (taiKhoan != null)
@@ -339,9 +333,8 @@ namespace Scrap_purchasing_distribution.Controllers
                     if (!string.IsNullOrEmpty(token) && role == "admin")
                     {
                         // Nếu token tồn tại, tiếp tục gửi yêu cầu API
-                        using (var client = new HttpClient())
+                        using (var client = ApiClient.CreateClient(token))
                         {
-                            client.DefaultRequestHeaders.Add("Authorization", "Bearer " + token);
                             var response = await client.PostAsync(apiUrl, content);
                             if (response.IsSuccessStatusCode)
                             {
@@ -410,7 +403,7 @@ namespace Scrap_purchasing_distribution.Controllers
             var vehiclePlate = f["Vehicle.VehiclePlate"].ToString();
             if (!string.IsNullOrEmpty(vehiclePlate))
             {
-                var apiUrl = $"http://localhost:333/admin/deleteCollectionVehicle/{vehiclePlate}";
+                var apiUrl = ApiClient.Url($"admin/deleteCollectionVehicle/{vehiclePlate}");
                 var taiKhoan = Session["TaiKhoan"] as dynamic;
                 if (taiKhoan != null)
                 {
@@ -419,9 +412,8 @@ namespace Scrap_purchasing_distribution.Controllers
 
                     if (!string.IsNullOrEmpty(token) && role == "admin")
                     {
-                        using (var client = new HttpClient())
+                        using (var client = ApiClient.CreateClient(token))
                         {
-                            client.DefaultRequestHeaders.Add("Authorization", "Bearer " + token);
                             var requestMessage = new HttpRequestMessage(HttpMethod.Delete, apiUrl);
                             var response = await client.SendAsync(requestMessage);
                             if (response.IsSuccessStatusCode)
@@ -471,7 +463,7 @@ namespace Scrap_purchasing_distribution.Controllers
         [HttpGet]
         public async Task<ActionResult> Confirm_Collection_Schedules(string id)
         {
-            var apiUrl = "http://localhost:333/admin/confirmCollectionSchedules";
+            var apiUrl = ApiClient.Url("admin/confirmCollectionSchedules");
             if (id != null)
             {
 
@@ -480,8 +472,7 @@ namespace Scrap_purchasing_distribution.Controllers
                     scheduleIds = "[" + id + "]",
                 };
                 // Chuyển đổi dữ liệu thành JSON
-                var json = JsonConvert.SerializeObject(data);
-                var content = new StringContent(json, Encoding.UTF8, "application/json");
+                var content = ApiClient.JsonContent(data);
                 // Lấy token từ session
                 var taiKhoan = Session["TaiKhoan"] as dynamic;
                 if (taiKhoan != null)
@@ -492,9 +483,8 @@ namespace Scrap_purchasing_distribution.Controllers
                     if (!string.IsNullOrEmpty(token) && role == "admin")
                     {
                         // Nếu token tồn tại, tiếp tục gửi yêu cầu API
-                        using (var client = new HttpClient())
+                        using (var client = ApiClient.CreateClient(token))
                         {
-                            client.DefaultRequestHeaders.Add("Authorization", "Bearer " + token);
                             var response = await client.PostAsync(apiUrl, content);
                             if (response.IsSuccessStatusCode)
                             {
@@ -552,7 +542,7 @@ namespace Scrap_purchasing_distribution.Controllers
         [HttpPost]
         public async Task<ActionResult> Cancel_Collection_Schedule(FormCollection f)
         {
-            var apiUrl = $"http://localhost:333/admin/cancelCollectionSchedule";
+            var apiUrl = ApiClient.Url($"admin/cancelCollectionSchedule");
             string sId = f["Id"].ToString();
             string sMsg = f["txtReason"].ToString();
             if (!string.IsNullOrEmpty(sMsg) || !string.IsNullOrEmpty(sId))
@@ -563,8 +553,7 @@ namespace Scrap_purchasing_distribution.Controllers
                     msg = sMsg,
                 };
                 // Chuyển đổi dữ liệu thành JSON
-                var json = JsonConvert.SerializeObject(data);
-                var content = new StringContent(json, Encoding.UTF8, "application/json");
+                var content = ApiClient.JsonContent(data);
                 // Lấy token từ session
                 var taiKhoan = Session["TaiKhoan"] as dynamic;
                 if (taiKhoan != null)
@@ -575,9 +564,8 @@ namespace Scrap_purchasing_distribution.Controllers
                     if (!string.IsNullOrEmpty(token) && role == "admin")
                     {
                         // Nếu token tồn tại, tiếp tục gửi yêu cầu API
-                        using (var client = new HttpClient())
+                        using (var client = ApiClient.CreateClient(token))
                         {
-                            client.DefaultRequestHeaders.Add("Authorization", "Bearer " + token);
                             var response = await client.PostAsync(apiUrl, content);
                             if (response.IsSuccessStatusCode)
                             {
@@ -607,7 +595,7 @@ namespace Scrap_purchasing_distribution.Controllers
         [HttpGet]
         public async Task<ActionResult> ConfirmBrokenReport(string pVehiclePlate)
         {
-            string apiUrl = "http://localhost:333/admin/confirmBrokenReport";
+            string apiUrl = ApiClient.Url("admin/confirmBrokenReport");
 
             if (pVehiclePlate == null)
             {
@@ -618,8 +606,7 @@ namespace Scrap_purchasing_distribution.Controllers
             {
                 vehiclePlate = pVehiclePlate,
             };
-            var json = JsonConvert.SerializeObject(data);
-            var content = new StringContent(json, Encoding.UTF8, "application/json");
+            var content = ApiClient.JsonContent(data);
             var taiKhoan = Session["TaiKhoan"] as dynamic;
 
             if (taiKhoan != null)
@@ -630,9 +617,8 @@ namespace Scrap_purchasing_distribution.Controllers
                 if (!string.IsNullOrEmpty(token) && role == "admin")
                 {
                     // If token exists, continue sending the API request
-                    using (var client = new HttpClient())
+                    using (var client = ApiClient.CreateClient(token))
                     {
-                        client.DefaultRequestHeaders.Add("Authorization", "Bearer " + token);
                         var response = await client.PostAsync(apiUrl, content);
                         if (response.IsSuccessStatusCode)
                         {
@@ -676,11 +662,11 @@ namespace Scrap_purchasing_distribution.Controllers
                 return View("Error");
             }
             string token = taiKhoan.accessToken;
-            string apiUrl = $"http://localhost:333/admin/getBrokenReport/{pVehiclePlate}";
+            string apiUrl = ApiClient.Url($"admin/getBrokenReport/{pVehiclePlate}");
 
             try
             {
-                using (var client = new HttpClient())
+                using (var client = ApiClient.CreateClient())
                 {
                     client.DefaultRequestHeaders.Add("Authorization", $"Bearer {token}");
                     var response = await client.GetAsync(apiUrl);
@@ -726,7 +712,7 @@ namespace Scrap_purchasing_distribution.Controllers
         [HttpPost]
         public async Task<ActionResult> Assign_DriverAndCollector(FormCollection f)
         {
-            var apiUrl = "http://localhost:333/admin/assignDriverAndCollector";
+            var apiUrl = ApiClient.Url("admin/assignDriverAndCollector");
             string sDrivers = f["Drivers"].ToString();
             string sCollectors = f["Collectors"].ToString();
             string sVehicles = f["VehiclePlate"].ToString();
@@ -742,8 +728,7 @@ namespace Scrap_purchasing_distribution.Controllers
                 };
 
                 // Chuyển đổi dữ liệu thành JSON
-                var json = JsonConvert.SerializeObject(data);
-                var content = new StringContent(json, Encoding.UTF8, "application/json");
+                var content = ApiClient.JsonContent(data);
                 // Lấy token từ session
                 var taiKhoan = Session["TaiKhoan"] as dynamic;
                 if (taiKhoan != null)
@@ -754,9 +739,8 @@ namespace Scrap_purchasing_distribution.Controllers
                     if (!string.IsNullOrEmpty(token) && role == "admin")
                     {
                         // Nếu token tồn tại, tiếp tục gửi yêu cầu API
-                        using (var client = new HttpClient())
+                        using (var client = ApiClient.CreateClient(token))
                         {
-                            client.DefaultRequestHeaders.Add("Authorization", "Bearer " + token);
                             var response = await client.PostAsync(apiUrl, content);
                             if (response.IsSuccessStatusCode)
                             {
@@ -808,7 +792,7 @@ namespace Scrap_purchasing_distribution.Controllers
         [HttpPost]
         public async Task<ActionResult> Update_Assign_Drier_AndCollector(FormCollection f)
         {
-            var apiUrl = "http://localhost:333/admin/assignDriverAndCollector";
+            var apiUrl = ApiClient.Url("admin/assignDriverAndCollector");
             string sDrivers = f["Drivers"].ToString();
             string sCollectors = f["Collectors"].ToString();
             string sVehicles = f["Item2.Vehicle.VehiclePlate"].ToString();
@@ -824,8 +808,7 @@ namespace Scrap_purchasing_distribution.Controllers
                 };
 
                 // Chuyển đổi dữ liệu thành JSON
-                var json = JsonConvert.SerializeObject(data);
-                var content = new StringContent(json, Encoding.UTF8, "application/json");
+                var content = ApiClient.JsonContent(data);
                 // Lấy token từ session
                 var taiKhoan = Session["TaiKhoan"] as dynamic;
                 if (taiKhoan != null)
@@ -836,9 +819,8 @@ namespace Scrap_purchasing_distribution.Controllers
                     if (!string.IsNullOrEmpty(token) && role == "admin")
                     {
                         // Nếu token tồn tại, tiếp tục gửi yêu cầu API
-                        using (var client = new HttpClient())
+                        using (var client = ApiClient.CreateClient(token))
                         {
-                            client.DefaultRequestHeaders.Add("Authorization", "Bearer " + token);
                             var response = await client.PostAsync(apiUrl, content);
                             if (response.IsSuccessStatusCode)
                             {
@@ -912,15 +894,14 @@ namespace Scrap_purchasing_distribution.Controllers
         [HttpGet]
         public async Task<ActionResult> confirmOrders(int? id)
         {
-            var apiUrl = "http://localhost:333/admin/confirmOrders";
+            var apiUrl = ApiClient.Url("admin/confirmOrders");
             if (id.HasValue)
             {
                 var data = new
                 {
                     orderIds = "[" + id.Value + "]"
                 };
-                var json = JsonConvert.SerializeObject(data);
-                var content = new StringContent(json, Encoding.UTF8, "application/json");
+                var content = ApiClient.JsonContent(data);
                 // Lấy token từ session
                 var taiKhoan = Session["TaiKhoan"] as dynamic;
                 if (taiKhoan != null)
@@ -931,9 +912,8 @@ namespace Scrap_purchasing_distribution.Controllers
                     if (!string.IsNullOrEmpty(token) && role == "admin")
                     {
                         // Nếu token tồn tại, tiếp tục gửi yêu cầu API
-                        using (var client = new HttpClient())
+                        using (var client = ApiClient.CreateClient(token))
                         {
-                            client.DefaultRequestHeaders.Add("Authorization", "Bearer " + token);
                             var response = await client.PostAsync(apiUrl, content);
                             if (response.IsSuccessStatusCode)
                             {
@@ -961,7 +941,7 @@ namespace Scrap_purchasing_distribution.Controllers
         [HttpPost]
         public async Task<ActionResult> CancelOrder(FormCollection f)
         {
-            var apiUrl = $"http://localhost:333/admin/cancelOrder";
+            var apiUrl = ApiClient.Url($"admin/cancelOrder");
             string sId = f["Id"].ToString();
             string sMsg = f["txtReason"].ToString();
             if (!string.IsNullOrEmpty(sMsg) || !string.IsNullOrEmpty(sId))
@@ -971,8 +951,7 @@ namespace Scrap_purchasing_distribution.Controllers
                     orderId = sId,
                     msg = sMsg,
                 };
-                var json = JsonConvert.SerializeObject(data);
-                var content = new StringContent(json, Encoding.UTF8, "application/json");
+                var content = ApiClient.JsonContent(data);
                 var taiKhoan = Session["TaiKhoan"] as dynamic;
                 if (taiKhoan != null)
                 {
@@ -981,9 +960,8 @@ namespace Scrap_purchasing_distribution.Controllers
 
                     if (!string.IsNullOrEmpty(token) && role == "admin")
                     {
-                        using (var client = new HttpClient())
+                        using (var client = ApiClient.CreateClient(token))
                         {
-                            client.DefaultRequestHeaders.Add("Authorization", "Bearer " + token);
                             var response = await client.PostAsync(apiUrl, content);
                             if (response.IsSuccessStatusCode)
                             {
@@ -1010,9 +988,9 @@ namespace Scrap_purchasing_distribution.Controllers
 
         public async Task<ApiUnassignedUsers> GetUnassignedUsers(string token)
         {
-            using (var client = new HttpClient())
+            using (var client = ApiClient.CreateClient())
             {
-                var apiUrl = "http://localhost:333/admin/getUnassignedUsers";
+                var apiUrl = ApiClient.Url("admin/getUnassignedUsers");
                 client.DefaultRequestHeaders.Add("Authorization", "Bearer " + token);
                 HttpResponseMessage response = await client.GetAsync(apiUrl);
 
@@ -1034,9 +1012,9 @@ namespace Scrap_purchasing_distribution.Controllers
 
         public async Task<ApiVehicleWrapper> GetAllCollectionVehiclesAndContainsInfor(string token)
         {
-            using (var client = new HttpClient())
+            using (var client = ApiClient.CreateClient())
             {
-                var apiUrl = "http://localhost:333/admin/getAllCollectionVehiclesAndContainsInfor";
+                var apiUrl = ApiClient.Url("admin/getAllCollectionVehiclesAndContainsInfor");
                 client.DefaultRequestHeaders.Add("Authorization", "Bearer " + token);
                 HttpResponseMessage response = await client.GetAsync(apiUrl);
 
@@ -1059,9 +1037,9 @@ namespace Scrap_purchasing_distribution.Controllers
         public async Task<ApiResponseOrder> getAllOrder(string token)
         {
 
-            using (var client = new HttpClient())
+            using (var client = ApiClient.CreateClient())
             {
-                var apiUrl = "http://localhost:333/admin/getAllOrders";
+                var apiUrl = ApiClient.Url("admin/getAllOrders");
                 client.DefaultRequestHeaders.Add("Authorization", "Bearer " + token);
                 HttpResponseMessage response = await client.GetAsync(apiUrl);
 
@@ -1083,9 +1061,9 @@ namespace Scrap_purchasing_distribution.Controllers
 
         private async Task<List<Employee>> GetEmployees(string token)
         {
-            using (var client = new HttpClient())
+            using (var client = ApiClient.CreateClient())
             {
-                var apiUrl = "http://localhost:333/admin/getEmployees";
+                var apiUrl = ApiClient.Url("admin/getEmployees");
                 client.DefaultRequestHeaders.Add("Authorization", "Bearer " + token);
                 HttpResponseMessage response = await client.GetAsync(apiUrl);
                 if (response.IsSuccessStatusCode)
@@ -1104,9 +1082,9 @@ namespace Scrap_purchasing_distribution.Controllers
 
         private async Task<List<VehicleInfo>> GetVehicleListFromApi(string token)
         {
-            using (var client = new HttpClient())
+            using (var client = ApiClient.CreateClient())
             {
-                var apiUrl = "http://localhost:333/admin/getAllCollectionVehicles";
+                var apiUrl = ApiClient.Url("admin/getAllCollectionVehicles");
                 client.DefaultRequestHeaders.Add("Authorization", "Bearer " + token);
                 HttpResponseMessage response = await client.GetAsync(apiUrl);
                 if (response.IsSuccessStatusCode)
@@ -1126,9 +1104,9 @@ namespace Scrap_purchasing_distribution.Controllers
 
         private async Task<List<Schedule>> GetCollectionSchedules(string token)
         {
-            using (var client = new HttpClient())
+            using (var client = ApiClient.CreateClient())
             {
-                var apiUrl = "http://localhost:333/admin/getAllCollectionSchedules";
+                var apiUrl = ApiClient.Url("admin/getAllCollectionSchedules");
                 client.DefaultRequestHeaders.Add("Authorization", "Bearer " + token);
                 HttpResponseMessage response = await client.GetAsync(apiUrl);
 

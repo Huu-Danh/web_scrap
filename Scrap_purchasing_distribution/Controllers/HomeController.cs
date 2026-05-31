@@ -1,5 +1,6 @@
 ﻿using Newtonsoft.Json;
 using Scrap_purchasing_distribution.Models;
+using Scrap_purchasing_distribution.Services;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -30,9 +31,9 @@ namespace Scrap_purchasing_distribution.Controllers
 
         private async Task<List<Product>> GetProduct()
         {
-            using (var client = new HttpClient())
+            using (var client = ApiClient.CreateClient())
             {
-                var apiUrl = "http://localhost:333/user/getAllScrap";
+                var apiUrl = ApiClient.Url("user/getAllScrap");
                 HttpResponseMessage response = await client.GetAsync(apiUrl);
                 if (response.IsSuccessStatusCode)
                 {

@@ -5,6 +5,7 @@ using Google.Apis.Services;
 using Microsoft.Ajax.Utilities;
 using Newtonsoft.Json;
 using Scrap_purchasing_distribution.Models;
+using Scrap_purchasing_distribution.Services;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -37,9 +38,9 @@ namespace Scrap_purchasing_distribution.Controllers
 
         private async Task<List<Product>> GetProduct()
         {
-            using (var client = new HttpClient())
+            using (var client = ApiClient.CreateClient())
             {
-                var apiUrl = "http://localhost:333/user/getAllScrap";
+                var apiUrl = ApiClient.Url("user/getAllScrap");
                 HttpResponseMessage response = await client.GetAsync(apiUrl);
                 if (response.IsSuccessStatusCode)
                 {
@@ -63,7 +64,7 @@ namespace Scrap_purchasing_distribution.Controllers
         public async Task<ActionResult> CreateScrap(FormCollection f, HttpPostedFileBase file)
         {
             // URL API của bạn
-            var apiUrl = "http://localhost:333/admin/createScrap";
+            var apiUrl = ApiClient.Url("admin/createScrap");
             // Lấy thông tin từ form
             string sType = f["Type"].ToString();
             string sName = f["txtName"].ToString();
@@ -158,8 +159,7 @@ namespace Scrap_purchasing_distribution.Controllers
                     image = sImageUrl,
                     imageForWeb = sImageForWeb
                 };
-                var json = JsonConvert.SerializeObject(data);
-                var content = new StringContent(json, Encoding.UTF8, "application/json");
+                var content = ApiClient.JsonContent(data);
 
                 // Lấy thông tin tài khoản từ session
                 var taiKhoan = Session["TaiKhoan"] as dynamic;
@@ -172,9 +172,8 @@ namespace Scrap_purchasing_distribution.Controllers
                 string token = taiKhoan?.accessToken;
 
                 // Gửi dữ liệu tới API
-                using (var client = new HttpClient())
+                using (var client = ApiClient.CreateClient(token))
                 {
-                    client.DefaultRequestHeaders.Add("Authorization", "Bearer " + token);
                     var response = await client.PostAsync(apiUrl, content);
 
                     if (response.IsSuccessStatusCode)
@@ -223,7 +222,7 @@ namespace Scrap_purchasing_distribution.Controllers
         [HttpPost]
         public async Task<ActionResult> Update_Scrap(FormCollection f, HttpPostedFileBase file)
         {
-            var apiUrl = "http://localhost:333/admin/updateScrap";
+            var apiUrl = ApiClient.Url("admin/updateScrap");
 
             // Lấy thông tin từ form
             string sType = f["Type"].ToString();
@@ -312,8 +311,7 @@ namespace Scrap_purchasing_distribution.Controllers
                     image = sImageUrl,
                     imageForWeb = sImageForWeb
                 };
-                var json = JsonConvert.SerializeObject(data);
-                var content = new StringContent(json, Encoding.UTF8, "application/json");
+                var content = ApiClient.JsonContent(data);
                 // Lấy thông tin tài khoản từ session
                 var taiKhoan = Session["TaiKhoan"] as dynamic;
                 if (taiKhoan == null)
@@ -325,9 +323,8 @@ namespace Scrap_purchasing_distribution.Controllers
                 string token = taiKhoan?.accessToken;
 
                 // Gửi dữ liệu tới API
-                using (var client = new HttpClient())
+                using (var client = ApiClient.CreateClient(token))
                 {
-                    client.DefaultRequestHeaders.Add("Authorization", "Bearer " + token);
                     var response = await client.PutAsync(apiUrl, content);
 
                     if (response.IsSuccessStatusCode)
@@ -385,7 +382,7 @@ namespace Scrap_purchasing_distribution.Controllers
                 return View("Error");
             }
 
-            var apiUrl = $"http://localhost:333/admin/deleteScrap/{sNameProduct}";
+            var apiUrl = ApiClient.Url($"admin/deleteScrap/{sNameProduct}");
             var taiKhoan = Session["TaiKhoan"] as dynamic;
             if (taiKhoan == null)
             {
@@ -396,9 +393,8 @@ namespace Scrap_purchasing_distribution.Controllers
             string role = taiKhoan?.role;
             if (!string.IsNullOrEmpty(token) && role == "admin")
             {
-                using (var client = new HttpClient())
+                using (var client = ApiClient.CreateClient(token))
                 {
-                    client.DefaultRequestHeaders.Add("Authorization", "Bearer " + token);
                     var requestMessage = new HttpRequestMessage(HttpMethod.Delete, apiUrl);
                     var response = await client.SendAsync(requestMessage);
                     if (response.IsSuccessStatusCode)

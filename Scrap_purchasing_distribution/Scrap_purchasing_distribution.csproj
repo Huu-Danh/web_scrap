@@ -193,6 +193,7 @@
     <Compile Include="Models\UnassignedUsers.cs" />
     <Compile Include="Models\Vehicles.cs" />
     <Compile Include="Models\VehicleWrapper.cs" />
+    <Compile Include="Services\ApiClient.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>

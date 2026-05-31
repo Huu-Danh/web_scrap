@@ -8,6 +8,7 @@ using System.Web;
 using System.Web.Mvc;
 using Newtonsoft.Json;
 using Scrap_purchasing_distribution.Models;
+using Scrap_purchasing_distribution.Services;
 namespace Scrap_purchasing_distribution.Controllers
 {
     public class AccountantController : Controller
@@ -29,7 +30,7 @@ namespace Scrap_purchasing_distribution.Controllers
         [HttpGet]
         public async Task<ActionResult> createWarehouseExportNote(string OrderId)
         {
-            string apiUrl = "http://localhost:333/accountant/createWarehouseExportNote";
+            string apiUrl = ApiClient.Url("accountant/createWarehouseExportNote");
             if (OrderId == null)
             {
                 return View("Error");
@@ -38,8 +39,7 @@ namespace Scrap_purchasing_distribution.Controllers
             {
                 orderIds = "[" + OrderId + "]",
             };
-            var json = JsonConvert.SerializeObject(data);
-            var content = new StringContent(json, Encoding.UTF8, "application/json");
+            var content = ApiClient.JsonContent(data);
             var taiKhoan = Session["TaiKhoan"] as dynamic;
             if (taiKhoan != null)
             {
@@ -47,9 +47,8 @@ namespace Scrap_purchasing_distribution.Controllers
                 string role = taiKhoan?.role;
                 if (!string.IsNullOrEmpty(token) && role == "accountant")
                 {
-                    using (var client = new HttpClient())
+                    using (var client = ApiClient.CreateClient(token))
                     {
-                        client.DefaultRequestHeaders.Add("Authorization", "Bearer " + token);
                         var response = await client.PostAsync(apiUrl, content);
                         if (response.IsSuccessStatusCode)
                         {
@@ -92,7 +91,7 @@ namespace Scrap_purchasing_distribution.Controllers
         [HttpGet]
         public async Task<ActionResult> createWarehouseReceipt(string ScheduleId)
         {
-            string apiUrl = "http://localhost:333/accountant/createWarehouseReceipt";
+            string apiUrl = ApiClient.Url("accountant/createWarehouseReceipt");
             if (ScheduleId == null)
             {
                 return View("Error");
@@ -101,8 +100,7 @@ namespace Scrap_purchasing_distribution.Controllers
             {
                 scheduleIds = "[" + ScheduleId + "]",
             };
-            var json = JsonConvert.SerializeObject(data);
-            var content = new StringContent(json, Encoding.UTF8, "application/json");
+            var content = ApiClient.JsonContent(data);
             var taiKhoan = Session["TaiKhoan"] as dynamic;
             if (taiKhoan != null)
             {
@@ -110,9 +108,8 @@ namespace Scrap_purchasing_distribution.Controllers
                 string role = taiKhoan?.role;
                 if (!string.IsNullOrEmpty(token) && role == "accountant")
                 {
-                    using (var client = new HttpClient())
+                    using (var client = ApiClient.CreateClient(token))
                     {
-                        client.DefaultRequestHeaders.Add("Authorization", "Bearer " + token);
                         var response = await client.PostAsync(apiUrl, content);
                         if (response.IsSuccessStatusCode)
                         {
@@ -140,7 +137,7 @@ namespace Scrap_purchasing_distribution.Controllers
 
         public async Task<ActionResult> InventoryImportOrExportStatistics()
         {
-            var apiUrl = $"http://localhost:333/accountant/inventoryImportOrExportStatistics/date/{DateTime.Now.Date.ToString("yyyy-MM-dd")}";
+            var apiUrl = ApiClient.Url($"accountant/inventoryImportOrExportStatistics/date/{DateTime.Now.Date.ToString("yyyy-MM-dd")}");
 
             var taiKhoan = Session["TaiKhoan"] as dynamic;
             if (taiKhoan == null)
@@ -156,9 +153,8 @@ namespace Scrap_purchasing_distribution.Controllers
                 return View("Error");
             }
 
-            using (var client = new HttpClient())
+            using (var client = ApiClient.CreateClient(token))
             {
-                client.DefaultRequestHeaders.Add("Authorization", "Bearer " + token);
 
                 var json = JsonConvert.SerializeObject(new { });
                 var content = new StringContent(json, Encoding.UTF8, "application/json");
@@ -206,7 +202,7 @@ namespace Scrap_purchasing_distribution.Controllers
                 statisticsParam = DateTime.Parse(statisticsParam).ToString("yyyy");
             }
 
-            var apiUrl = $"http://localhost:333/accountant/inventoryImportOrExportStatistics/{statisticsType}/{statisticsParam}";
+            var apiUrl = ApiClient.Url($"accountant/inventoryImportOrExportStatistics/{statisticsType}/{statisticsParam}");
 
             var taiKhoan = Session["TaiKhoan"] as dynamic;
             if (taiKhoan == null)
@@ -222,9 +218,8 @@ namespace Scrap_purchasing_distribution.Controllers
                 return View("Error");
             }
 
-            using (var client = new HttpClient())
+            using (var client = ApiClient.CreateClient(token))
             {
-                client.DefaultRequestHeaders.Add("Authorization", "Bearer " + token);
 
                 var json = JsonConvert.SerializeObject(new { }); 
                 var content = new StringContent(json, Encoding.UTF8, "application/json");
@@ -256,7 +251,7 @@ namespace Scrap_purchasing_distribution.Controllers
 
         public async Task<ActionResult> getRevenueAndProfitStatistics()
         {
-            var apiUrl = $"http://localhost:333/accountant/getRevenueAndProfitStatistics/month/{DateTime.Now.Date.ToString("yyyy-MM")}";
+            var apiUrl = ApiClient.Url($"accountant/getRevenueAndProfitStatistics/month/{DateTime.Now.Date.ToString("yyyy-MM")}");
 
             var taiKhoan = Session["TaiKhoan"] as dynamic;
             if (taiKhoan == null)
@@ -272,9 +267,8 @@ namespace Scrap_purchasing_distribution.Controllers
                 return View("Error");
             }
 
-            using (var client = new HttpClient())
+            using (var client = ApiClient.CreateClient(token))
             {
-                client.DefaultRequestHeaders.Add("Authorization", "Bearer " + token);
 
                 var json = JsonConvert.SerializeObject(new { });
                 var content = new StringContent(json, Encoding.UTF8, "application/json");
@@ -322,7 +316,7 @@ namespace Scrap_purchasing_distribution.Controllers
                 statisticsParam = DateTime.Parse(statisticsParam).ToString("yyyy");
             }
 
-            var apiUrl = $"http://localhost:333/accountant/getRevenueAndProfitStatistics/{statisticsType}/{statisticsParam}";
+            var apiUrl = ApiClient.Url($"accountant/getRevenueAndProfitStatistics/{statisticsType}/{statisticsParam}");
 
             var taiKhoan = Session["TaiKhoan"] as dynamic;
             if (taiKhoan == null)
@@ -338,9 +332,8 @@ namespace Scrap_purchasing_distribution.Controllers
                 return View("Error");
             }
 
-            using (var client = new HttpClient())
+            using (var client = ApiClient.CreateClient(token))
             {
-                client.DefaultRequestHeaders.Add("Authorization", "Bearer " + token);
 
                 var json = JsonConvert.SerializeObject(new { });
                 var content = new StringContent(json, Encoding.UTF8, "application/json");
@@ -373,9 +366,9 @@ namespace Scrap_purchasing_distribution.Controllers
 
         public async Task<ApiResponseOrders> getOrdersByVehicle(string token)
         {
-            using (var client = new HttpClient())
+            using (var client = ApiClient.CreateClient())
             {
-                var apiUrl = "http://localhost:333/accountant/getOrdersByVehicle";
+                var apiUrl = ApiClient.Url("accountant/getOrdersByVehicle");
                 client.DefaultRequestHeaders.Add("Authorization", "Bearer " + token);
                 HttpResponseMessage response = await client.GetAsync(apiUrl);
 
@@ -394,9 +387,9 @@ namespace Scrap_purchasing_distribution.Controllers
 
         public async Task<ResponseCollection> getCollectionScheduleFinishedByVehicle(string token)
         {
-            using (var client = new HttpClient())
+            using (var client = ApiClient.CreateClient())
             {
-                var apiUrl = "http://localhost:333/accountant/getCollectionScheduleFinishedByVehicle";
+                var apiUrl = ApiClient.Url("accountant/getCollectionScheduleFinishedByVehicle");
                 client.DefaultRequestHeaders.Add("Authorization", "Bearer " + token);
                 HttpResponseMessage response = await client.GetAsync(apiUrl);
 

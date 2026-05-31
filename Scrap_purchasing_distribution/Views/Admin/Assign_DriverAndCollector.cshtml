@@ -178,7 +178,7 @@
     $(document).ready(function () {
         // Gọi API lấy danh sách Quận/Huyện
         $.ajax({
-            url: 'http://localhost:333/user/getAllDistrict', // Địa chỉ API của bạn
+            url: '@Scrap_purchasing_distribution.Services.ApiClient.Url("user/getAllDistrict")',
             type: 'GET',
             success: function (data) {
                 var districtDropdown = $('#District');
