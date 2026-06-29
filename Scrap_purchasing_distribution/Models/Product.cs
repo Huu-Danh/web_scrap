@@ -29,10 +29,14 @@ namespace Scrap_purchasing_distribution.Models
         }
 
         public string Image { get; set; }
+
+        [JsonConverter(typeof(Neo4jLongJsonConverter))]
         public decimal BuyPrice { get; set; }
+
+        [JsonConverter(typeof(Neo4jLongJsonConverter))]
         public decimal SellPrice { get; set; }
 
-        [JsonConverter(typeof(QuantityJsonConverter))]
+        [JsonConverter(typeof(Neo4jLongJsonConverter))]
         public decimal Quantity { get; set; }
 
         public string Type { get; set; }
@@ -84,7 +88,7 @@ namespace Scrap_purchasing_distribution.Models
         }
     }
 
-    public class QuantityJsonConverter : JsonConverter
+    public class Neo4jLongJsonConverter : JsonConverter
     {
         private const decimal UInt32Size = 4294967296m;
 
