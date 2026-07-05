@@ -206,6 +206,7 @@
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>
+    <Content Include="App_Data\service_account_key.json" />
     <Content Include="Content\Admin\css\animate.css" />
     <Content Include="Content\Admin\css\bootstrap.css" />
     <Content Include="Content\Admin\css\bootstrap.min.css" />
@@ -1744,7 +1745,6 @@
     <Content Include="Content\Admin\locales\en.json" />
     <Content Include="Content\Admin\locales\es.json" />
     <Content Include="Content\Admin\pdf\example.pdf" />
-    <Content Include="App_Data\service_account_key.json" />
     <None Include="Scripts\jquery-3.7.0.intellisense.js" />
     <Content Include="Scripts\jquery-3.7.0.js" />
     <Content Include="Scripts\jquery-3.7.0.min.js" />

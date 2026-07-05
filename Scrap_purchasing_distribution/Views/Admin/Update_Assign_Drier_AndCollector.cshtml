@@ -125,9 +125,7 @@
                     <div class="form-group">
                         <label class="col-sm-2 control-label">Quận</label>
                         <div class="col-sm-10">
-                            <select id="District" name="District" class="form-control" required>
-                                <option value="">Chọn Quận/Huyện</option>
-                            </select>
+                            @Html.DropDownList("District", new SelectList(ViewBag.Districts as IEnumerable<string> ?? Enumerable.Empty<string>(), Model.Item2.District), "Chọn Quận/Huyện", new { @class = "form-control", required = "required" })
                         </div>
                     </div>
 
@@ -142,28 +140,4 @@
         </div>
     </div>
 </div>
-
-<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
-<script>
-    $(document).ready(function () {
-        // Gọi API lấy danh sách Quận/Huyện
-        $.ajax({
-            url: '@Scrap_purchasing_distribution.Services.ApiClient.Url("user/getAllDistrict")',
-            type: 'GET',
-            success: function (data) {
-                var districtDropdown = $('#District');
-                districtDropdown.empty(); // Xóa tất cả các option cũ
-                districtDropdown.append('<option value="">Chọn Quận/Huyện</option>'); // Option mặc định
-
-                // Duyệt qua mảng dữ liệu và thêm các option vào dropdown
-                $.each(data, function (index, district) {
-                    districtDropdown.append('<option value="' + district + '">' + 'Quận ' + district + '</option>');
-                });
-            },
-            error: function (xhr, status, error) {
-                console.error('Lỗi khi gọi API: ' + error);
-            }
-        });
-    });
-</script>
 

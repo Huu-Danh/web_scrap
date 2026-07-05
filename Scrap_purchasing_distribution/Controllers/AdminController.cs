@@ -1,6 +1,7 @@
 ﻿using Google.Apis.Util;
 using Microsoft.Ajax.Utilities;
 using Newtonsoft.Json;
+using Newtonsoft.Json.Linq;
 using Scrap_purchasing_distribution.Models;
 using Scrap_purchasing_distribution.Services;
 using System;
@@ -703,6 +704,7 @@ namespace Scrap_purchasing_distribution.Controllers
                 string role = taiKhoan?.role;
                 var unassignedUsers = await GetUnassignedUsers(token);
                 var collectionVehicles = await GetAllCollectionVehiclesAndContainsInfor(token);
+                ViewBag.Districts = await GetAllDistricts();
                 var data = Tuple.Create(unassignedUsers, collectionVehicles);
                 return View(data);
             }
@@ -752,6 +754,7 @@ namespace Scrap_purchasing_distribution.Controllers
                             }
                             var unassignedUsers = await GetUnassignedUsers(token);
                             var collectionVehicles = await GetAllCollectionVehiclesAndContainsInfor(token);
+                            ViewBag.Districts = await GetAllDistricts();
                             var datas = Tuple.Create(unassignedUsers, collectionVehicles);
                             return View("Assign_DriverAndCollector", datas);
                         }
@@ -766,6 +769,7 @@ namespace Scrap_purchasing_distribution.Controllers
                     ViewBag.Error = "Phiên làm việc đã hết hạn hoặc chưa đăng nhập!";
                 }
             }
+            ViewBag.Districts = await GetAllDistricts();
             return View("Assign_DriverAndCollector");
         }
 
@@ -781,6 +785,7 @@ namespace Scrap_purchasing_distribution.Controllers
                 List<Employee> filteredEmployees = user.Where(t => t.Role != "admin" && t.Role != "accountant" && t.Role != "user").ToList();
                 var collectionVehicles = await GetAllCollectionVehiclesAndContainsInfor(token);
                 var collectionVehicle = collectionVehicles.Vehicles.Where(t => t.Vehicle.VehiclePlate == vehiclePlate).FirstOrDefault();
+                ViewBag.Districts = await GetAllDistricts();
                 var datas = Tuple.Create(filteredEmployees, collectionVehicle);
                 return View(datas);
 
@@ -832,6 +837,7 @@ namespace Scrap_purchasing_distribution.Controllers
                             }
                             var unassignedUsers = await GetUnassignedUsers(token);
                             var collectionVehicles = await GetAllCollectionVehiclesAndContainsInfor(token);
+                            ViewBag.Districts = await GetAllDistricts();
                             var datas = Tuple.Create(unassignedUsers, collectionVehicles);
                             return View("Assign_DriverAndCollector", datas);
                         }
@@ -846,6 +852,7 @@ namespace Scrap_purchasing_distribution.Controllers
                     ViewBag.Error = "Phiên làm việc đã hết hạn hoặc chưa đăng nhập!";
                 }
             }
+            ViewBag.Districts = await GetAllDistricts();
             return View("Assign_DriverAndCollector");
         }
 
@@ -984,6 +991,34 @@ namespace Scrap_purchasing_distribution.Controllers
                 }
             }
             return RedirectToAction("ViewOrder");
+        }
+
+        public async Task<List<string>> GetAllDistricts()
+        {
+            using (var client = ApiClient.CreateClient())
+            {
+                var apiUrl = ApiClient.Url("user/getAllDistrict");
+                HttpResponseMessage response = await client.GetAsync(apiUrl);
+
+                if (!response.IsSuccessStatusCode)
+                {
+                    return new List<string>();
+                }
+
+                var jsonData = await response.Content.ReadAsStringAsync();
+                var districts = new List<string>();
+                var array = JArray.Parse(jsonData);
+
+                foreach (var item in array)
+                {
+                    if (item.Type == JTokenType.String)
+                    {
+                        districts.Add(item.ToString());
+                    }
+                }
+
+                return districts;
+            }
         }
 
         public async Task<ApiUnassignedUsers> GetUnassignedUsers(string token)

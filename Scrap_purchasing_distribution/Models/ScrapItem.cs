@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Web;
+using Newtonsoft.Json;
 
 namespace Scrap_purchasing_distribution.Models
 {
@@ -15,6 +16,8 @@ namespace Scrap_purchasing_distribution.Models
     {
         public int Id { get; set; }
         public string Date { get; set; }
+
+        [JsonConverter(typeof(Neo4jLongJsonConverter))]
         public decimal Total { get; set; }
         public string Address { get; set; }
         public string PhoneNumber { get; set; }
