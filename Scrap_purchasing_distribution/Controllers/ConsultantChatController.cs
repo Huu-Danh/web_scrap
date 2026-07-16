@@ -1,10 +1,8 @@
 using Newtonsoft.Json;
 using Scrap_purchasing_distribution.Models.Chatbot;
 using System;
-using System.Collections.Generic;
 using System.Configuration;
 using System.IO;
-using System.Linq;
 using System.Net.Http;
 using System.Text;
 using System.Threading.Tasks;
@@ -89,23 +87,11 @@ namespace Scrap_purchasing_distribution.Controllers
                         return Json(new { success = false, message = ErrorMessage });
                     }
 
-                    var sources = (ragResponse.Sources ?? new List<RetrievedChunk>())
-                        .Select(s => new
-                        {
-                            chunkId = s.ChunkId,
-                            source = s.Source,
-                            text = s.Text,
-                            score = s.Score,
-                            chunkIndex = s.ChunkIndex
-                        })
-                        .ToList();
-
                     return Json(new
                     {
                         success = true,
                         sessionId = string.IsNullOrWhiteSpace(ragResponse.SessionId) ? sessionId : ragResponse.SessionId,
-                        answer = ragResponse.Answer,
-                        sources
+                        answer = ragResponse.Answer
                     });
                 }
             }

@@ -84,32 +84,13 @@
             return item;
         }
 
-        function addBotMessage(answer, sources) {
+        function addBotMessage(answer) {
             var item = document.createElement("div");
             item.className = "consultant-chat__message consultant-chat__message--bot";
 
             var answerNode = document.createElement("div");
             answerNode.textContent = answer;
             item.appendChild(answerNode);
-
-            if (sources && sources.length) {
-                var uniqueSources = [];
-                for (var i = 0; i < sources.length; i++) {
-                    var sourceName = sources[i].source || sources[i].Source || "";
-                    if (sourceName && uniqueSources.indexOf(sourceName) === -1) {
-                        uniqueSources.push(sourceName);
-                    }
-                }
-
-                if (uniqueSources.length) {
-                    var sourceNode = document.createElement("div");
-                    sourceNode.style.marginTop = "8px";
-                    sourceNode.style.fontSize = "12px";
-                    sourceNode.style.color = "#5a6b5e";
-                    sourceNode.textContent = "Nguồn: " + uniqueSources.join(", ");
-                    item.appendChild(sourceNode);
-                }
-            }
 
             messages.appendChild(item);
             scrollToBottom();
@@ -158,7 +139,7 @@
 
                     if (data && data.success) {
                         saveSessionId(data.sessionId);
-                        addBotMessage(data.answer || "", data.sources || []);
+                        addBotMessage(data.answer || "");
                         return;
                     }
 
