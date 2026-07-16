@@ -73,7 +73,6 @@ else
         </tr>
         @foreach (var item in Model)
         {
-            <div class="row">
             <tr>
                 <td>@item.Name</td>
                 <td><img src="@Url.Content("~/Content/images/Scrap/"+@item.Imgae)" width="50px" height="50px" /></td>
@@ -81,11 +80,15 @@ else
                 <td>@item.Price.ToString("#,0") VNĐ</td>
                 <td>@item.Total.ToString("#,0") VNĐ</td>
                 <td>
-                    <a href="@Url.Action("DeleteCart", "Cart", new {@name = item.Name})" class="btn btn-danger">Xóa</a>
+                    @using (Html.BeginForm("DeleteCart", "Cart", FormMethod.Post, new { style = "display:inline" }))
+                    {
+                        @Html.AntiForgeryToken()
+                        @Html.Hidden("name", item.Name)
+                        <button type="submit" class="btn btn-danger" onclick="return confirm('Bạn có chắc muốn xóa sản phẩm này?');">Xóa</button>
+                    }
                     <a href="@Url.Action("UpdateCart", "Cart", new {@name = item.Name})" class="btn btn-success">Sửa</a>
                 </td>
             </tr>
-            </div>
 
         }
     </table>

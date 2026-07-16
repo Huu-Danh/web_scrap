@@ -4,6 +4,7 @@ using Scrap_purchasing_distribution.Models;
 using Scrap_purchasing_distribution.Services;
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
 using System.Net.Http;
 using System.Runtime.InteropServices.ComTypes;
@@ -63,73 +64,107 @@ namespace Scrap_purchasing_distribution.Controllers
                 TempData["Mess"] = "Sản phẩm đã hết hàng !!!";
                 return Redirect(strUrl);
             }
-            ItemCart cart = new ItemCart(pro.Name, (double)pro.SellPrice, 100, pro.imageForWeb);
+            ItemCart cart = new ItemCart(
+                pro.Name,
+                (double)pro.SellPrice,
+                (double)pro.Quantity,
+                pro.imageForWeb);
             lstCart.Add(cart);
             return Redirect(strUrl);
         }
 
-        public async Task<ActionResult> UpdateCart(string name)
+        [HttpGet]
+        public ActionResult UpdateCart(string name)
         {
-            if (Session["Cart"] == null)
+            if (string.IsNullOrWhiteSpace(name))
             {
-                return RedirectToAction("Index", "Home");
+                return RedirectToAction("ViewCart");
             }
-            var products = await GetProduct();
-            var pro = products.Where(t => t.Name.Equals(name)).FirstOrDefault();
-            if (pro == null)
-            {
-                Response.StatusCode = 404;
-                return null;
-            }
+
             List<ItemCart> lstCart = GetCart();
-            ItemCart checkCart = lstCart.FirstOrDefault(t => t.Name.Equals(name));
+            ItemCart checkCart = lstCart.FirstOrDefault(
+                t => string.Equals(t.Name, name, StringComparison.Ordinal));
+
             if (checkCart == null)
             {
-                return RedirectToAction("Index", "Home");
+                TempData["Mess"] = "Không tìm thấy sản phẩm trong giỏ hàng.";
+                return RedirectToAction("ViewCart");
             }
+
             ViewBag.Cart = lstCart;
             return View(checkCart);
         }
 
         [HttpPost]
-        public async Task<ActionResult> UpdateCart(ItemCart item)
+        [ValidateAntiForgeryToken]
+        public async Task<ActionResult> UpdateCart(string name, string quantity)
         {
-            var product = await GetProduct();
-            var checkItem = product.Where(t => t.Name == item.Name).FirstOrDefault();
-            if ((float)item.Quantity > (float)checkItem.Quantity)
+            List<ItemCart> lstCart = GetCart();
+            ItemCart itemUpdate = lstCart.FirstOrDefault(
+                t => string.Equals(t.Name, name, StringComparison.Ordinal));
+
+            if (itemUpdate == null)
             {
-                TempData["Mess"] = "Số lượng yêu vượt quá số lượng tồn";
+                TempData["Mess"] = "Không tìm thấy sản phẩm trong giỏ hàng.";
+                return RedirectToAction("ViewCart");
             }
-            else
+
+            double parsedQuantity;
+            bool isValidQuantity =
+                double.TryParse(quantity, NumberStyles.Float, CultureInfo.InvariantCulture, out parsedQuantity)
+                || double.TryParse(quantity, NumberStyles.Float, CultureInfo.CurrentCulture, out parsedQuantity);
+
+            if (!isValidQuantity
+                || parsedQuantity <= 0
+                || double.IsNaN(parsedQuantity)
+                || double.IsInfinity(parsedQuantity))
             {
-                List<ItemCart> lstCart = GetCart();
-                ItemCart itemUpdate = lstCart.Find(t => t.Name.Equals(item.Name));
-                itemUpdate.Quantity = item.Quantity;
-                itemUpdate.Total = itemUpdate.Quantity * itemUpdate.Price;
+                TempData["Mess"] = "Số lượng phải lớn hơn 0.";
+                return RedirectToAction("UpdateCart", new { name });
             }
+
+            var products = await GetProduct();
+            var product = products.FirstOrDefault(
+                t => string.Equals(t.Name, name, StringComparison.Ordinal));
+
+            if (product == null)
+            {
+                TempData["Mess"] = "Sản phẩm không còn tồn tại.";
+                return RedirectToAction("ViewCart");
+            }
+
+            if (parsedQuantity > (double)product.Quantity)
+            {
+                TempData["Mess"] = "Số lượng yêu cầu vượt quá số lượng tồn.";
+                return RedirectToAction("UpdateCart", new { name });
+            }
+
+            itemUpdate.Quantity = parsedQuantity;
+            itemUpdate.Total = itemUpdate.Quantity * itemUpdate.Price;
+            Session["Cart"] = lstCart;
+            TempData["Mess"] = "Cập nhật giỏ hàng thành công.";
+
             return RedirectToAction("ViewCart");
         }
 
-        public async Task<ActionResult> DeleteCart(string name)
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public ActionResult DeleteCart(string name)
         {
-            if (Session["Cart"] == null)
-            {
-                return RedirectToAction("Index", "Home");
-            }
-            var products = await GetProduct();
-            var pro = products.Where(t => t.Name.Equals(name)).FirstOrDefault();
-            if (pro == null)
-            {
-                Response.StatusCode = 404;
-                return null;
-            }
             List<ItemCart> lstCart = GetCart();
-            ItemCart checkCart = lstCart.FirstOrDefault(t => t.Name.Equals(name));
+            ItemCart checkCart = lstCart.FirstOrDefault(
+                t => string.Equals(t.Name, name, StringComparison.Ordinal));
+
             if (checkCart == null)
             {
-                return RedirectToAction("Index", "Home");
+                TempData["Mess"] = "Không tìm thấy sản phẩm trong giỏ hàng.";
+                return RedirectToAction("ViewCart");
             }
+
             lstCart.Remove(checkCart);
+            Session["Cart"] = lstCart;
+            TempData["Mess"] = "Đã xóa sản phẩm khỏi giỏ hàng.";
+
             return RedirectToAction("ViewCart");
         }
 
