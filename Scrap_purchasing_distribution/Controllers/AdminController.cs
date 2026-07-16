@@ -67,8 +67,10 @@ namespace Scrap_purchasing_distribution.Controllers
             {
                 // Giả sử API trả về một mã token khi đăng nhập thành công
                 var responseData = await response.Content.ReadAsStringAsync();
-                dynamic result = JsonConvert.DeserializeObject(responseData);
-                if (result.role == "admin" || result.role == "accountant")
+                var result = JsonConvert.DeserializeObject<TaiKhoanSession>(responseData);
+                if (result != null
+                    && !string.IsNullOrWhiteSpace(result.accessToken)
+                    && (result.role == "admin" || result.role == "accountant"))
                 {
                     Session["TaiKhoan"] = result;
                     // Chuyển hướng đến trang Admin nếu đăng nhập thành công
@@ -88,6 +90,8 @@ namespace Scrap_purchasing_distribution.Controllers
         public ActionResult Logout()
         {
             Session["TaiKhoan"] = null;
+            Session.Clear();
+            Session.Abandon();
             return View("Signin");
         }
 

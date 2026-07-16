@@ -13,16 +13,24 @@ namespace Scrap_purchasing_distribution.Controllers
 {
     public class AccountantController : Controller
     {
+        private static bool CanAccessAccountingFeatures(string role)
+        {
+            return string.Equals(role, "accountant", StringComparison.OrdinalIgnoreCase)
+                || string.Equals(role, "admin", StringComparison.OrdinalIgnoreCase);
+        }
+
         public async Task<ActionResult> ExportWarehouse()
         {
             var taiKhoan = Session["TaiKhoan"] as dynamic;
-            // Kiểm tra tài khoản và quyền admin
             if (taiKhoan != null)
             {
                 string token = taiKhoan?.accessToken;
                 string role = taiKhoan?.role;
-                var data = await getOrdersByVehicle(token);
-                return View(data);
+                if (!string.IsNullOrWhiteSpace(token) && CanAccessAccountingFeatures(role))
+                {
+                    var data = await getOrdersByVehicle(token);
+                    return View(data);
+                }
             }
             return View("Error");
         }
@@ -45,7 +53,7 @@ namespace Scrap_purchasing_distribution.Controllers
             {
                 string token = taiKhoan?.accessToken;
                 string role = taiKhoan?.role;
-                if (!string.IsNullOrEmpty(token) && role == "accountant")
+                if (!string.IsNullOrEmpty(token) && CanAccessAccountingFeatures(role))
                 {
                     using (var client = ApiClient.CreateClient(token))
                     {
@@ -77,13 +85,15 @@ namespace Scrap_purchasing_distribution.Controllers
         public async Task<ActionResult> ImportWarehouse()
         {
             var taiKhoan = Session["TaiKhoan"] as dynamic;
-            // Kiểm tra tài khoản và quyền admin
             if (taiKhoan != null)
             {
                 string token = taiKhoan?.accessToken;
                 string role = taiKhoan?.role;
-                var data = await getCollectionScheduleFinishedByVehicle(token);
-                return View(data);
+                if (!string.IsNullOrWhiteSpace(token) && CanAccessAccountingFeatures(role))
+                {
+                    var data = await getCollectionScheduleFinishedByVehicle(token);
+                    return View(data);
+                }
             }
             return View("Error");
         }
@@ -106,7 +116,7 @@ namespace Scrap_purchasing_distribution.Controllers
             {
                 string token = taiKhoan?.accessToken;
                 string role = taiKhoan?.role;
-                if (!string.IsNullOrEmpty(token) && role == "accountant")
+                if (!string.IsNullOrEmpty(token) && CanAccessAccountingFeatures(role))
                 {
                     using (var client = ApiClient.CreateClient(token))
                     {
@@ -148,7 +158,7 @@ namespace Scrap_purchasing_distribution.Controllers
             string token = taiKhoan?.accessToken;
             string role = taiKhoan?.role;
 
-            if (string.IsNullOrEmpty(token) || role != "accountant")
+            if (string.IsNullOrEmpty(token) || !CanAccessAccountingFeatures(role))
             {
                 return View("Error");
             }
@@ -213,7 +223,7 @@ namespace Scrap_purchasing_distribution.Controllers
             string token = taiKhoan?.accessToken;
             string role = taiKhoan?.role;
 
-            if (string.IsNullOrEmpty(token) || role != "accountant")
+            if (string.IsNullOrEmpty(token) || !CanAccessAccountingFeatures(role))
             {
                 return View("Error");
             }
@@ -262,7 +272,7 @@ namespace Scrap_purchasing_distribution.Controllers
             string token = taiKhoan?.accessToken;
             string role = taiKhoan?.role;
 
-            if (string.IsNullOrEmpty(token) || role != "accountant")
+            if (string.IsNullOrEmpty(token) || !CanAccessAccountingFeatures(role))
             {
                 return View("Error");
             }
@@ -327,7 +337,7 @@ namespace Scrap_purchasing_distribution.Controllers
             string token = taiKhoan?.accessToken;
             string role = taiKhoan?.role;
 
-            if (string.IsNullOrEmpty(token) || role != "accountant")
+            if (string.IsNullOrEmpty(token) || !CanAccessAccountingFeatures(role))
             {
                 return View("Error");
             }

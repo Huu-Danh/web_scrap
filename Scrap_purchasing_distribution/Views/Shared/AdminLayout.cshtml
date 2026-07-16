@@ -72,6 +72,7 @@
                                             var taiKhoan = Session["TaiKhoan"] as dynamic;
                                             bool isAdmin = taiKhoan != null && taiKhoan.role == "admin";
                                             bool isAccountant = taiKhoan != null && taiKhoan.role == "accountant";
+                                            bool canAccessAccounting = isAdmin || isAccountant;
                                         }
                                         @if (taiKhoan != null && taiKhoan.fullName != null && taiKhoan.fullName != "")
                                         {
@@ -104,7 +105,7 @@
                     <li class="active">
                         <a href="@Url.Action("Index", "Admin")"><i class="fa fa-th-large"></i> <span class="nav-label">Dashboards</span></a>
                     </li>
-                    @if (isAccountant)
+                    @if (canAccessAccounting)
                     {
                         <li>
                             <a href="#"><i class="fa fa-edit"></i> <span class="nav-label">Nhập/xuất kho</span><span class="fa arrow"></span></a>

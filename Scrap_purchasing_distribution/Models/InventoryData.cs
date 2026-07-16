@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Web;
+using Newtonsoft.Json;
 
 namespace Scrap_purchasing_distribution.Models
 {
@@ -34,8 +35,12 @@ namespace Scrap_purchasing_distribution.Models
     public class StoredScrap
     {
         public string ScrapName { get; set; }
-        public double TotalQuantity { get; set; }
-        public double? StoredQuantity { get; set; }
+
+        [JsonConverter(typeof(Neo4jLongJsonConverter))]
+        public decimal TotalQuantity { get; set; }
+
+        [JsonConverter(typeof(Neo4jLongJsonConverter))]
+        public decimal? StoredQuantity { get; set; }
     }
 
     public class Transaction
