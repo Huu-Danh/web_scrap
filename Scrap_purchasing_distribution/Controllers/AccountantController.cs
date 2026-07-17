@@ -261,6 +261,7 @@ namespace Scrap_purchasing_distribution.Controllers
 
         public async Task<ActionResult> getRevenueAndProfitStatistics()
         {
+            ViewBag.TodayVisitCount = VisitCounterService.GetTodayCount();
             var apiUrl = ApiClient.Url($"accountant/getRevenueAndProfitStatistics/month/{DateTime.Now.Date.ToString("yyyy-MM")}");
 
             var taiKhoan = Session["TaiKhoan"] as dynamic;
@@ -309,6 +310,7 @@ namespace Scrap_purchasing_distribution.Controllers
         [HttpPost]
         public async Task<ActionResult> getRevenueAndProfitStatistics(FormCollection f)
         {
+            ViewBag.TodayVisitCount = VisitCounterService.GetTodayCount();
             string statisticsParam = f["txtDate"];
             string statisticsType = f["options"];
 

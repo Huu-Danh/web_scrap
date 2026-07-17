@@ -19,6 +19,7 @@ x86/
 App_Data/Temp/
 App_Data/*.mdf
 App_Data/*.ldf
+**/App_Data/visit-counts.json
 *.cache
 *.dtbcache.json
 *.generated.cs
